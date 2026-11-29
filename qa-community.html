@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Community &amp; Experiences — Yash Harne</title>
+  <meta name="description" content="QA Community space by Yash Harne sharing real-world testing experiences, bug hunts, Playwright automation lessons, and QA mentoring stories." />
+  <script src="theme-init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Animated Background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>yash<span class="accent">.qa</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="index.html#about">About</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="qa-community.html" class="active">QA Community</a>
+        <a href="explorations.html">Explorations</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Community Hero -->
+    <section class="hero-band">
+      <div class="hero container">
+      <div class="hero-content reveal">
+        <div class="status-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>QA Community · Shared Field Lessons &amp; Mentoring</span>
+        </div>
+
+        <h1>
+          Real-World <span class="gradient-text">QA Experiences</span><br />
+          from Shipping 50+ Releases.
+        </h1>
+
+        <p class="hero-subtitle">
+          A dedicated QA community space sharing lessons from 5,000+ designed test cases, 2,000+ resolved defects,
+          500+ Playwright tests, and mentoring junior QA engineers across SaaS, AI, and mobile platforms.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#experiences" class="btn btn-primary">
+            Explore QA Experiences
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="#community-share" class="btn btn-secondary">Share Your Story</a>
+          <a href="index.html" class="btn btn-secondary">← Portfolio Home</a>
+        </div>
+      </div>
+
+      <!-- Community Pillars Panel -->
+      <div class="hero-terminal reveal" data-delay="120">
+        <div class="glass-card community-panel">
+          <span class="eyebrow">Community Focus Areas</span>
+          <h3>What We Discuss &amp; Exchange</h3>
+          <ul class="community-list">
+            <li>
+              <strong>Bug Hunt Post-Mortems</strong>
+              <span>Real defects across multi-tenant AI chatbots, timers, and compliance workflows.</span>
+            </li>
+            <li>
+              <strong>Playwright &amp; AI Workflows</strong>
+              <span>Using Claude Code responsibly with strict Page Object Model boundaries.</span>
+            </li>
+            <li>
+              <strong>Test Data &amp; API Hygiene</strong>
+              <span>Replacing repetitive spreadsheets with Python scripts and Postman contract checks.</span>
+            </li>
+            <li>
+              <strong>QA Growth &amp; Mentoring</strong>
+              <span>Moving from Associate QA to test-lead ownership and guiding junior testers.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- QA Experiences Section -->
+    <section id="experiences" class="section section-alt">
+      <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">From the QA Trenches</span>
+        <h2>QA Experiences &amp; Lessons Learned</h2>
+        <p>Filter real-world QA stories by discipline and inspect the context, root cause, and reusable takeaway.</p>
+      </div>
+
+      <div class="filter-bar reveal" role="tablist" aria-label="Filter QA experiences">
+        <button class="filter-btn active" type="button" data-filter="all">All Experiences</button>
+        <button class="filter-btn" type="button" data-filter="bugs">Bug Hunts</button>
+        <button class="filter-btn" type="button" data-filter="automation">Automation &amp; AI</button>
+        <button class="filter-btn" type="button" data-filter="leadership">Leadership &amp; QA Ops</button>
+      </div>
+
+      <div class="experiences-grid" id="experiencesGrid">
+        <!-- Experience 1 -->
+        <article class="experience-card glass-card reveal" data-category="bugs">
+          <div class="project-top">
+            <span class="badge badge-blue">Bug Hunt · AI QA</span>
+            <span class="project-metric">BD Buddy · Multi-Entity</span>
+          </div>
+          <h3>Preventing Cross-Client Leakage in Invoice AI Chatbots</h3>
+          <p>
+            Happy-path prompt tests miss how multi-tenant retrieval pipelines behave under ambiguous entity
+            references. Designing adversarial boundary queries ensured zero cross-client data exposure.
+          </p>
+          <div class="tag-row">
+            <span>Tenant Isolation</span>
+            <span>AI Validation</span>
+            <span>Edge Cases</span>
+          </div>
+          <div class="project-actions">
+            <button class="btn-link open-modal-btn" type="button" data-key="exp-tenant">
+              Read Full Experience →
+            </button>
+            <span class="project-scope">Compliance &amp; AI</span>
+          </div>
+        </article>
+
+        <!-- Experience 2 -->
+        <article class="experience-card glass-card reveal" data-category="automation" data-delay="80">
+          <div class="project-top">
+            <span class="badge badge-cyan">Automation · POM</span>
+            <span class="project-metric">500+ Tests · 15 Roles</span>
+          </div>
+          <h3>Scaling Playwright + TypeScript with AI Without Brittle Suites</h3>
+          <p>
+            Generating scripts quickly with Claude Code only stays sustainable when Page Objects, role-based
+            auth fixtures, and business assertions stay cleanly separated from test data.
+          </p>
+          <div class="tag-row">
+            <span>Playwright</span>
+            <span>TypeScript</span>
+            <span>Claude Code</span>
+          </div>
+          <div class="project-actions">
+            <button class="btn-link open-modal-btn" type="button" data-key="exp-pom">
+              Read Full Experience →
+            </button>
+            <span class="project-scope">Ezycomp SaaS</span>
+          </div>
+        </article>
+
+        <!-- Experience 3 -->
+        <article class="experience-card glass-card reveal" data-category="bugs">
+          <div class="project-top">
+            <span class="badge badge-amber">Bug Hunt · Mobile</span>
+            <span class="project-metric">Video &amp; Psychometric</span>
+          </div>
+          <h3>Testing Countdown Timers &amp; Auto-Submit on Real Devices</h3>
+          <p>
+            Desktop browsers rarely expose what happens when a candidate backgrounds a mobile assessment or loses
+            connectivity seconds before timeout. Testing device transitions saved candidate submissions.
+          </p>
+          <div class="tag-row">
+            <span>Android &amp; iOS</span>
+            <span>Timer Sync</span>
+            <span>Proctoring</span>
+          </div>
+          <div class="project-actions">
+            <button class="btn-link open-modal-btn" type="button" data-key="exp-timers">
+              Read Full Experience →
+            </button>
+            <span class="project-scope">Assessment Platform</span>
+          </div>
+        </article>
+
+        <!-- Experience 4 -->
+        <article class="experience-card glass-card reveal" data-category="leadership" data-delay="80">
+          <div class="project-top">
+            <span class="badge badge-indigo">QA Leadership</span>
+            <span class="project-metric">QA Test-Lead Mentoring</span>
+          </div>
+          <h3>Growing from Associate QA to Mentoring &amp; Task Allocation</h3>
+          <p>
+            Stepping up to guide a junior QA engineer meant balancing daily test execution with mentoring, defect
+            triage reviews, leave/payroll coordination, and shared sprint ownership.
+          </p>
+          <div class="tag-row">
+            <span>Mentoring</span>
+            <span>Task Allocation</span>
+            <span>STLC Ownership</span>
+          </div>
+          <div class="project-actions">
+            <button class="btn-link open-modal-btn" type="button" data-key="exp-lead">
+              Read Full Experience →
+            </button>
+            <span class="project-scope">Jombay</span>
+          </div>
+        </article>
+
+        <!-- Experience 5 -->
+        <article class="experience-card glass-card reveal" data-category="automation">
+          <div class="project-top">
+            <span class="badge badge-blue">Test Data · Python</span>
+            <span class="project-metric">~70% Faster Prep</span>
+          </div>
+          <h3>Replacing Manual Spreadsheets with Python Test-Data Scripts</h3>
+          <p>
+            Statutory compliance registers require clean variations across attendance, leave, and wage inputs.
+            Scripting realistic randomized datasets in Python unlocked repeatable edge-case validation.
+          </p>
+          <div class="tag-row">
+            <span>Python</span>
+            <span>Data Generation</span>
+            <span>HRMS Sync</span>
+          </div>
+          <div class="project-actions">
+            <button class="btn-link open-modal-btn" type="button" data-key="exp-testdata">
+              Read Full Experience →
+            </button>
+            <span class="project-scope">Ezycomp SaaS</span>
+          </div>
+        </article>
+
+        <!-- Experience 6 -->
+        <article class="experience-card glass-card reveal" data-category="leadership" data-delay="80">
+          <div class="project-top">
+            <span class="badge badge-cyan">Release QA · Scale</span>
+            <span class="project-metric">50+ Production Releases</span>
+          </div>
+          <h3>Shipping Cross-Platform LMS &amp; Comms Releases Under Agile Cadence</h3>
+          <p>
+            Coordinating sign-offs across Web, Android, iOS learning paths, dynamic certificates, and enterprise
+            bulk Email/WhatsApp delivery retries requires clear smoke gates and prioritized regression risk matrices.
+          </p>
+          <div class="tag-row">
+            <span>Release Gates</span>
+            <span>Cross-Platform</span>
+            <span>Agile / Scrum</span>
+          </div>
+          <div class="project-actions">
+            <button class="btn-link open-modal-btn" type="button" data-key="exp-cross">
+              Read Full Experience →
+            </button>
+            <span class="project-scope">Jombay</span>
+          </div>
+        </article>
+      </div>
+      </div>
+    </section>
+
+    <!-- Community Experience Wall & Submission -->
+    <section id="community-share" class="section">
+      <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Community Wall</span>
+        <h2>Share a QA Experience or Lesson</h2>
+        <p>Exchange practical QA takeaways with peers — add a testing lesson below to preview it on the community board.</p>
+      </div>
+
+      <div class="community-wall-grid">
+        <div class="community-feed" id="communityFeed">
+          <article class="glass-card community-entry reveal">
+            <div class="project-top">
+              <span class="badge badge-blue">Automation &amp; AI</span>
+              <span class="entry-author"><strong>Yash Harne</strong> · CIEL HR Services</span>
+            </div>
+            <p>
+              Always keep a tiny smoke suite runnable against fresh seed data before touching UI assertions —
+              90% of flaky test investigations turn out to be dirty test state rather than selector issues.
+            </p>
+          </article>
+
+          <article class="glass-card community-entry reveal" data-delay="80">
+            <div class="project-top">
+              <span class="badge badge-cyan">API &amp; Mobile QA</span>
+              <span class="entry-author"><strong>Yash Harne</strong> · Jombay</span>
+            </div>
+            <p>
+              When testing integrations between two systems (like HRMS to Compliance), validate both the happy
+              sync in Postman and negative boundary payloads like missing IDs or duplicate submissions.
+            </p>
+          </article>
+        </div>
+
+        <form class="contact-form glass-card reveal" id="communityForm" novalidate>
+          <h3>Post to Community Wall</h3>
+          <div class="field-row">
+            <div class="field">
+              <label for="contribName">Your Name</label>
+              <input id="contribName" name="name" type="text" placeholder="e.g., Priya Sharma" required />
+            </div>
+            <div class="field">
+              <label for="contribCompany">Company Name</label>
+              <input id="contribCompany" name="company" type="text" placeholder="e.g., CIEL HR Services" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="contribTopic">QA Category</label>
+            <select id="contribTopic" name="topic" data-custom-select="true">
+              <option value="Bug Hunt">Bug Hunt</option>
+              <option value="Automation & AI">Automation &amp; AI</option>
+              <option value="API & Mobile QA">API &amp; Mobile QA</option>
+              <option value="Leadership & Process">Leadership &amp; Process</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="contribLesson">Your QA Experience / Lesson</label>
+            <textarea id="contribLesson" name="lesson" rows="4" placeholder="Share a memorable bug, test strategy, or mentoring lesson..." required></textarea>
+          </div>
+          <button class="btn btn-primary full-width" type="submit">Add to Community Wall</button>
+          <p class="form-note" id="communityFeedback" role="status"></p>
+        </form>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="yearNow"></span> Yash Harne · <a class="footer-link" href="index.html">Back to Portfolio</a> · <a class="footer-link" href="blogs.html">Blogs</a> · <a class="footer-link" href="explorations.html">Explorations</a> · <a class="footer-link" href="contact.html">Contact</a> · <a class="footer-link" href="https://www.linkedin.com/in/harneyash" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></p>
+    </div>
+  </footer>
+
+  <!-- Shared Modal for QA Experiences -->
+  <div class="modal-backdrop" id="projectModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-cyan" id="modalBadge">QA Experience</span>
+          <h3 id="modalTitle">Experience Details</h3>
+        </div>
+        <button class="icon-btn" id="closeModalBtn" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="modalSummary"></p>
+        <h4 id="modalHeading1">Key Lesson Learned</h4>
+        <p id="modalHighlight" class="modal-highlight"></p>
+        <h4 id="modalHeading2">Practical Playbook</h4>
+        <pre class="code-block"><code id="modalCode"></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Up Button -->
+  <button class="scroll-top-btn" id="scrollTopBtn" type="button" aria-label="Scroll back to top" hidden>
+    <span class="scroll-ring" aria-hidden="true">
+      <svg viewBox="0 0 36 36" width="36" height="36">
+        <circle class="scroll-ring-track" cx="18" cy="18" r="15"></circle>
+        <circle class="scroll-ring-fill" id="scrollRingFill" cx="18" cy="18" r="15"></circle>
+      </svg>
+      <span class="scroll-top-arrow">↑</span>
+    </span>
+  </button>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

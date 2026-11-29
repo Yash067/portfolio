@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Explorations &amp; Dev Tools — Yash Harne</title>
+  <meta name="description" content="Hands-on development tools, programming languages, cloud labs, ML projects, and ongoing tech explorations by Yash Harne." />
+  <script src="theme-init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Animated Background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>yash<span class="accent">.qa</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="index.html#about">About</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="qa-community.html">QA Community</a>
+        <a href="explorations.html" class="active">Explorations</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Explorations Hero -->
+    <section class="hero-band">
+      <div class="hero container">
+      <div class="hero-content reveal">
+        <div class="status-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Beyond QA · Hands-On Dev Tools &amp; Tech Stack</span>
+        </div>
+
+        <h1>
+          QA Mindset with <span class="gradient-text">Hands-On Dev</span><br />
+          Tools &amp; Explorations.
+        </h1>
+
+        <p class="hero-subtitle">
+          While my core craft is Quality Engineering, building real apps, scripts, ML prototypes, and cloud labs
+          gives me sharper debugging intuition. Here is the dev stack I work with — plus an interactive list to
+          log new tools as I explore them.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#tech-stack" class="btn btn-primary">
+            Explore Listed Tech
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="#add-exploration" class="btn btn-secondary">+ Add Dev Tool</a>
+          <a href="index.html" class="btn btn-secondary">← Portfolio Home</a>
+        </div>
+      </div>
+
+      <!-- Right Side Summary Card -->
+      <div class="hero-terminal reveal" data-delay="120">
+        <div class="glass-card community-panel">
+          <span class="eyebrow">Why Dev Hands-On Helps QA</span>
+          <h3>Engineering Fluency Across the Stack</h3>
+          <ul class="community-list">
+            <li>
+              <strong>Faster Root-Cause Isolation</strong>
+              <span>Reading Python, Java, TypeScript, and SQL traces directly speeds up developer triage.</span>
+            </li>
+            <li>
+              <strong>Custom QA Tooling</strong>
+              <span>Building Flask utilities, scrapers, and synthetic test-data scripts instead of manual prep.</span>
+            </li>
+            <li>
+              <strong>Cloud &amp; API Understanding</strong>
+              <span>Hands-on Google Cloud labs and REST architecture improve integration and auth testing.</span>
+            </li>
+            <li>
+              <strong>Living Exploration Log</strong>
+              <span>Add new dev tools below — persisted locally in your browser and exportable as Markdown.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- Filterable Hands-On Tech & Dev Tools -->
+    <section id="tech-stack" class="section section-alt">
+      <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Listed Skills &amp; Dev Stack</span>
+        <h2>Development Tools &amp; Tech Explorations</h2>
+        <p>Filter hands-on languages, backend tools, cloud labs, and AI/ML explorations, or add your own below.</p>
+      </div>
+
+      <div class="filter-bar reveal" role="tablist" aria-label="Filter dev explorations">
+        <button class="filter-btn active" type="button" data-filter="all">All Tech</button>
+        <button class="filter-btn" type="button" data-filter="lang">Languages &amp; Web</button>
+        <button class="filter-btn" type="button" data-filter="backend">Backend, Cloud &amp; DB</button>
+        <button class="filter-btn" type="button" data-filter="devtools">AI, ML &amp; Dev Tools</button>
+      </div>
+
+      <div class="explorations-grid" id="explorationsGrid">
+        <!-- Card 1 -->
+        <article class="exploration-card glass-card reveal" data-category="lang">
+          <div class="project-top">
+            <span class="badge badge-blue">Languages &amp; Web</span>
+            <span class="project-metric">Built Projects &amp; Scripts</span>
+          </div>
+          <h3>Python &amp; Flask Web Development</h3>
+          <p>
+            Built a Flask ML web application for CKD prediction, automated web scraping pipelines for survey
+            datasets, image-processing scripts, and synthetic test-data generators.
+          </p>
+          <div class="tag-row">
+            <span>Python</span>
+            <span>Flask</span>
+            <span>Web Scraping</span>
+            <span>Scripting</span>
+          </div>
+          <div class="project-actions">
+            <button class="btn-link open-modal-btn" type="button" data-key="tech-python">
+              Inspect Hands-On Work →
+            </button>
+            <a class="btn-link muted" href="https://github.com/Yash067/CKD-Prediction" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="exploration-card glass-card reveal" data-category="lang" data-delay="80">
+          <div class="project-top">
+            <span class="badge badge-cyan">Languages &amp; Web</span>
+            <span class="project-metric">Built 2 Apps</span>
+          </div>
+          <h3>Java, OOPS &amp; Android Studio</h3>
+          <p>
+            Developed an Android mobile test-prep app (GATE MCQ Test Application) in Android Studio and a
+            desktop J-Frame Electricity Billing System in Apache NetBeans using Java and OOPS principles.
+          </p>
+          <div class="tag-row">
+            <span>Java</span>
+            <span>OOPS &amp; DSA</span>
+            <span>Android Studio</span>
+            <span>J-Frame</span>
+          </div>
+          <div class="project-actions">
+            <button class="btn-link open-modal-btn" type="button" data-key="tech-java">
+              Inspect Hands-On Work →
+            </button>
+            <a class="btn-link muted" href="https://github.com/Yash067/GATE-MCQ-TEST-APP" target="_blank" rel="noopener noreferrer">Android Repo ↗</a>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="exploration-card glass-card reveal" data-category="lang">
+          <div class="project-top">
+            <span class="badge badge-indigo">Languages &amp; Web</span>
+            <span class="project-metric">UI + Automation</span>
+          </div>
+          <h3>TypeScript, HTML5, CSS3 &amp; JavaScript</h3>
+          <p>
+            Strong command of TypeScript for scalable Playwright frameworks alongside hands-on HTML, CSS, and
+            JavaScript used in web UIs, Flask templates, and front-end DOM debugging.
+          </p>
+          <div class="tag-row">
+            <span>TypeScript</span>
+            <span>HTML / CSS</span>
+            <span>JavaScript</span>
+            <span>DOM DevTools</span>
+          </div>
+          <div class="project-actions">
+            <button class="btn-link open-modal-btn" type="button" data-key="tech-ts">
+              Inspect Hands-On Work →
+            </button>
+            <a class="btn-link muted" href="https://github.com/Yash067" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="exploration-card glass-card reveal" data-category="backend" data-delay="80">
+          <div class="project-top">
+            <span class="badge badge-blue">Backend, Cloud &amp; DB</span>
+            <span class="project-metric">Data &amp; APIs</span>
+          </div>
+          <h3>SQL, MySQL &amp; REST API Architecture</h3>
+          <p>
+            Experienced with relational SQL/MySQL queries, REST payload contracts, HTTP status codes, auth
+            headers, and cross-system HRMS data synchronization debugging via Postman.
+          </p>
+          <div class="tag-row">
+            <span>MySQL / SQL</span>
+            <span>REST APIs</span>
+            <span>Postman</span>
+            <span>JSON</span>
+          </div>
+          <div class="project-actions">
+            <button class="btn-link open-modal-btn" type="button" data-key="tech-sql">
+              Inspect Hands-On Work →
+            </button>
+            <span class="project-scope">Backend &amp; Data</span>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="exploration-card glass-card reveal" data-category="backend">
+          <div class="project-top">
+            <span class="badge badge-cyan">Backend, Cloud &amp; DB</span>
+            <span class="project-metric">Cloud Ready Program</span>
+          </div>
+          <h3>Google Cloud Platform Labs</h3>
+          <p>
+            Completed the Google Cloud Ready Program (2022), gaining hands-on familiarity with cloud
+            infrastructure, IAM, compute/storage fundamentals, and deployment workflows.
+          </p>
+          <div class="tag-row">
+            <span>Google Cloud</span>
+            <span>Cloud Labs</span>
+            <span>IAM &amp; Compute</span>
+          </div>
+          <div class="project-actions">
+            <button class="btn-link open-modal-btn" type="button" data-key="tech-gcp">
+              Inspect Hands-On Work →
+            </button>
+            <a class="btn-link muted" href="https://www.cloudskillsboost.google/public_profiles/53259686-9baa-4835-8a34-3631a7b9dbe2" target="_blank" rel="noopener noreferrer">Profile ↗</a>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="exploration-card glass-card reveal" data-category="devtools" data-delay="80">
+          <div class="project-top">
+            <span class="badge badge-amber">AI, ML &amp; Dev Tools</span>
+            <span class="project-metric">Published ML + AI</span>
+          </div>
+          <h3>Claude Code, Git/GitHub &amp; Scikit-Learn ML</h3>
+          <p>
+            Hands-on daily workflow with Git/GitHub and Claude Code in VS Code for AI-assisted coding and
+            debugging, plus Ensemble ML modeling (Logistic Regression, Random Forest, Soft Voting) published in IJCRT.
+          </p>
+          <div class="tag-row">
+            <span>Claude Code</span>
+            <span>Git / GitHub</span>
+            <span>VS Code</span>
+            <span>Scikit-Learn</span>
+          </div>
+          <div class="project-actions">
+            <button class="btn-link open-modal-btn" type="button" data-key="tech-aiml">
+              Inspect Hands-On Work →
+            </button>
+            <a class="btn-link muted" href="https://ijcrt.org/viewfull.php?&p_id=IJCRT2306626" target="_blank" rel="noopener noreferrer">IJCRT ↗</a>
+          </div>
+        </article>
+      </div>
+      </div>
+    </section>
+
+    <!-- Interactive Add / Manage Dev Explorations -->
+    <section id="add-exploration" class="section">
+      <div class="container">
+      <div class="contact-box glass-card reveal">
+        <div class="contact-info">
+          <span class="eyebrow">Maintain Your List</span>
+          <h2>List Down New Dev Tools &amp; Explorations</h2>
+          <p>
+            Exploring Docker, CI/CD pipelines, Next.js, or FastAPI next? Add any development tool or
+            hands-on skill on the right — it appends straight to the grid above and saves locally in your browser.
+          </p>
+
+          <div class="exploration-stats">
+            <div class="stat-pill">
+              <strong id="listedTechCount">6</strong> Listed Technologies
+            </div>
+          </div>
+
+          <div class="hero-cta">
+            <button class="btn btn-primary" id="copyStackBtn" type="button">
+              📋 Copy Listed Stack (Markdown)
+            </button>
+            <button class="btn btn-secondary" id="clearExplorationsBtn" type="button" hidden>
+              ↺ Clear Custom Items
+            </button>
+          </div>
+        </div>
+
+        <form class="contact-form" id="explorationForm" novalidate>
+          <div class="field">
+            <label for="expToolName">Tool / Technology Name</label>
+            <input id="expToolName" name="tool" type="text" placeholder="e.g., Docker &amp; GitHub Actions" required />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="expCategory">Category</label>
+              <select id="expCategory" name="category" data-custom-select="true">
+                <option value="lang">Languages &amp; Web</option>
+                <option value="backend">Backend, Cloud &amp; DB</option>
+                <option value="devtools">AI, ML &amp; Dev Tools</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="expLevel">Hands-On Level</label>
+              <select id="expLevel" name="level" data-custom-select="true">
+                <option value="Built Project">Built Project</option>
+                <option value="Hands-On Scripting">Hands-On Scripting</option>
+                <option value="Currently Exploring">Currently Exploring</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="expTags">Tags (comma-separated, optional)</label>
+            <input id="expTags" name="tags" type="text" placeholder="e.g., Containers, YAML, CI" />
+          </div>
+
+          <div class="field">
+            <label for="expSummary">What I Built or Explored</label>
+            <textarea id="expSummary" name="summary" rows="3" placeholder="Briefly describe your hands-on project, script, or learning takeaway..." required></textarea>
+          </div>
+
+          <button class="btn btn-secondary full-width" type="submit">+ Add to Exploration List</button>
+          <p class="form-note" id="explorationFeedback" role="status"></p>
+        </form>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="yearNow"></span> Yash Harne · <a class="footer-link" href="index.html">Portfolio Home</a> · <a class="footer-link" href="blogs.html">Blogs</a> · <a class="footer-link" href="qa-community.html">QA Community</a> · <a class="footer-link" href="contact.html">Contact</a></p>
+    </div>
+  </footer>
+
+  <!-- Shared Modal -->
+  <div class="modal-backdrop" id="projectModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-cyan" id="modalBadge">Hands-On Dev</span>
+          <h3 id="modalTitle">Exploration Details</h3>
+        </div>
+        <button class="icon-btn" id="closeModalBtn" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="modalSummary"></p>
+        <h4 id="modalHeading1">Hands-On Highlight</h4>
+        <p id="modalHighlight" class="modal-highlight"></p>
+        <h4 id="modalHeading2">Projects &amp; Usage</h4>
+        <pre class="code-block"><code id="modalCode"></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Up Button -->
+  <button class="scroll-top-btn" id="scrollTopBtn" type="button" aria-label="Scroll back to top" hidden>
+    <span class="scroll-ring" aria-hidden="true">
+      <svg viewBox="0 0 36 36" width="36" height="36">
+        <circle class="scroll-ring-track" cx="18" cy="18" r="15"></circle>
+        <circle class="scroll-ring-fill" id="scrollRingFill" cx="18" cy="18" r="15"></circle>
+      </svg>
+      <span class="scroll-top-arrow">↑</span>
+    </span>
+  </button>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

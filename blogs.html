@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technical Blogs &amp; QA Articles — Yash Harne</title>
+  <meta name="description" content="Technical blogs and QA engineering articles by Yash Harne covering Playwright POM automation, Python test-data tooling, multi-entity AI testing, and mobile assessment reliability." />
+  <script src="theme-init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Animated Background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>yash<span class="accent">.qa</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="index.html#about">About</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="blogs.html" class="active">Blogs</a>
+        <a href="qa-community.html">QA Community</a>
+        <a href="explorations.html">Explorations</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Blogs Hero -->
+    <section class="hero-band">
+      <div class="hero container">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Technical Blogs · QA Automation, Python &amp; AI Testing</span>
+          </div>
+
+          <h1>
+            Engineering <span class="gradient-text">Blogs</span><br />
+            &amp; QA Deep Dives.
+          </h1>
+
+          <p class="hero-subtitle">
+            Articles distilled from real production quality work — scaling Playwright POM suites with Claude Code,
+            building Python test-data generators, securing multi-entity AI chatbots, and testing timed mobile assessments.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#blog-list" class="btn btn-primary">
+              Browse Articles
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#add-blog" class="btn btn-secondary">+ Add Article</a>
+            <a href="index.html" class="btn btn-secondary">← Portfolio Home</a>
+          </div>
+        </div>
+
+        <div class="hero-terminal reveal" data-delay="120">
+          <div class="glass-card community-panel">
+            <span class="eyebrow">Topics &amp; Themes</span>
+            <h3>What These Articles Cover</h3>
+            <ul class="community-list">
+              <li>
+                <strong>Playwright &amp; AI Guardrails</strong>
+                <span>Keeping POM architectures clean across 15+ roles while accelerating authoring with AI.</span>
+              </li>
+              <li>
+                <strong>Python Test-Data Engineering</strong>
+                <span>Generating deterministic &amp; boundary compliance datasets instead of manual spreadsheets.</span>
+              </li>
+              <li>
+                <strong>Multi-Tenant AI Verification</strong>
+                <span>Adversarial isolation probes and numeric grounding for enterprise chatbots.</span>
+              </li>
+              <li>
+                <strong>Mobile &amp; Timer Reliability</strong>
+                <span>Protecting high-stakes candidate submissions across network drops and OS backgrounding.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filterable Blogs List -->
+    <section id="blog-list" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Blogs</span>
+          <h2>Technical Blogs &amp; QA Articles</h2>
+          <p>Filter articles by engineering area and read full takeaways and implementation walkthroughs.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter blogs">
+          <button class="filter-btn active" type="button" data-filter="all">All Articles</button>
+          <button class="filter-btn" type="button" data-filter="automation">Automation &amp; AI</button>
+          <button class="filter-btn" type="button" data-filter="data">Python &amp; Data</button>
+          <button class="filter-btn" type="button" data-filter="reliability">Security &amp; Reliability</button>
+        </div>
+
+        <div class="blogs-grid" id="blogsGrid">
+          <article class="blog-card glass-card reveal" data-category="automation">
+            <div class="blog-meta">
+              <span class="badge badge-blue">Automation · AI</span>
+              <span class="blog-read">4 min read</span>
+            </div>
+            <h3>Scaling Playwright POM Across 15 Roles with Claude Code</h3>
+            <p>
+              How structuring strict Page Objects and role-scoped fixtures keeps AI-accelerated Playwright scripts
+              clean, reviewable, and fast to maintain across complex RBAC workflows.
+            </p>
+            <div class="blog-author">
+              <span class="author-avatar" aria-hidden="true">YH</span>
+              <div class="author-meta">
+                <span class="author-name">Yash Harne</span>
+                <span class="author-company">CIEL HR Services</span>
+              </div>
+            </div>
+            <button class="btn-link open-modal-btn" type="button" data-modal-type="blog" data-key="blog-pom">
+              Read Article →
+            </button>
+          </article>
+
+          <article class="blog-card glass-card reveal" data-category="data" data-delay="80">
+            <div class="blog-meta">
+              <span class="badge badge-cyan">Python · Test Data</span>
+              <span class="blog-read">3 min read</span>
+            </div>
+            <h3>Cutting Test-Data Prep by 70% with Python Generators</h3>
+            <p>
+              Why static spreadsheets break compliance testing — and how randomized Python generators for
+              attendance, leave, and wage records unlock edge-case coverage on demand.
+            </p>
+            <div class="blog-author">
+              <span class="author-avatar" aria-hidden="true">YH</span>
+              <div class="author-meta">
+                <span class="author-name">Yash Harne</span>
+                <span class="author-company">CIEL HR Services</span>
+              </div>
+            </div>
+            <button class="btn-link open-modal-btn" type="button" data-modal-type="blog" data-key="blog-data">
+              Read Article →
+            </button>
+          </article>
+
+          <article class="blog-card glass-card reveal" data-category="reliability">
+            <div class="blog-meta">
+              <span class="badge badge-indigo">AI QA · Security</span>
+              <span class="blog-read">4 min read</span>
+            </div>
+            <h3>Testing Multi-Entity AI Chatbots for Zero Data Leakage</h3>
+            <p>
+              Designing a multi-tenant test strategy for invoice intelligence chatbots: tenant boundary probes,
+              numeric grounding checks, and graceful fallback validation.
+            </p>
+            <div class="blog-author">
+              <span class="author-avatar" aria-hidden="true">YH</span>
+              <div class="author-meta">
+                <span class="author-name">Yash Harne</span>
+                <span class="author-company">CIEL HR Services</span>
+              </div>
+            </div>
+            <button class="btn-link open-modal-btn" type="button" data-modal-type="blog" data-key="blog-ai">
+              Read Article →
+            </button>
+          </article>
+
+          <article class="blog-card glass-card reveal" data-category="reliability" data-delay="80">
+            <div class="blog-meta">
+              <span class="badge badge-amber">Mobile · Reliability</span>
+              <span class="blog-read">3 min read</span>
+            </div>
+            <h3>Ensuring Timer &amp; Auto-Submit Reliability in Online Assessments</h3>
+            <p>
+              How to test timed web and mobile assessments across app backgrounding, network drops,
+              proctoring events, and deterministic submission when countdowns reach zero.
+            </p>
+            <div class="blog-author">
+              <span class="author-avatar" aria-hidden="true">YH</span>
+              <div class="author-meta">
+                <span class="author-name">Yash Harne</span>
+                <span class="author-company">Jombay</span>
+              </div>
+            </div>
+            <button class="btn-link open-modal-btn" type="button" data-modal-type="blog" data-key="blog-assessment">
+              Read Article →
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Add Blog Article Section -->
+    <section id="add-blog" class="section">
+      <div class="container">
+        <div class="contact-box glass-card reveal">
+          <div class="contact-info">
+            <span class="eyebrow">Publish Article</span>
+            <h2>Add a New Blog Post with Author Details</h2>
+            <p>
+              Draft a new QA article or engineering takeaway on the right. Each published card displays the
+              author&rsquo;s name along with their company name when provided.
+            </p>
+            <div class="exploration-stats">
+              <div class="stat-pill">
+                <strong id="blogCount">4</strong> Published Articles
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="blogForm" novalidate>
+            <div class="field">
+              <label for="blogTitle">Article Title</label>
+              <input id="blogTitle" name="title" type="text" placeholder="e.g., Designing Deterministic API Contract Tests" required />
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="blogAuthorName">Author Name</label>
+                <input id="blogAuthorName" name="author" type="text" placeholder="e.g., Yash Harne" required />
+              </div>
+              <div class="field">
+                <label for="blogCompanyName">Company Name (Optional)</label>
+                <input id="blogCompanyName" name="company" type="text" placeholder="e.g., CIEL HR Services" />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="blogCategory">Topic Category</label>
+                <select id="blogCategory" name="category" data-custom-select="true">
+                  <option value="automation">Automation &amp; AI</option>
+                  <option value="data">Python &amp; Data</option>
+                  <option value="reliability">Security &amp; Reliability</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="blogReadTime">Read Time</label>
+                <select id="blogReadTime" name="readTime" data-custom-select="true">
+                  <option value="3 min read">3 min read</option>
+                  <option value="4 min read">4 min read</option>
+                  <option value="5 min read">5 min read</option>
+                  <option value="6 min read">6 min read</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="blogSummary">Article Summary &amp; Takeaway</label>
+              <textarea id="blogSummary" name="summary" rows="3" placeholder="Summarize the engineering challenge and key QA takeaway..." required></textarea>
+            </div>
+
+            <button class="btn btn-primary full-width" type="submit">Publish Blog Card</button>
+            <p class="form-note" id="blogFeedback" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="yearNow"></span> Yash Harne · <a class="footer-link" href="index.html">Portfolio Home</a> · <a class="footer-link" href="qa-community.html">QA Community</a> · <a class="footer-link" href="explorations.html">Explorations</a> · <a class="footer-link" href="contact.html">Contact</a></p>
+    </div>
+  </footer>
+
+  <!-- Shared Modal for Blogs -->
+  <div class="modal-backdrop" id="projectModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-cyan" id="modalBadge">Blog Post</span>
+          <h3 id="modalTitle">Article Details</h3>
+        </div>
+        <button class="icon-btn" id="closeModalBtn" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="modalSummary"></p>
+        <h4 id="modalHeading1">Key Article Takeaway</h4>
+        <p id="modalHighlight" class="modal-highlight"></p>
+        <h4 id="modalHeading2">Walkthrough</h4>
+        <pre class="code-block"><code id="modalCode"></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Up Button -->
+  <button class="scroll-top-btn" id="scrollTopBtn" type="button" aria-label="Scroll back to top" hidden>
+    <span class="scroll-ring" aria-hidden="true">
+      <svg viewBox="0 0 36 36" width="36" height="36">
+        <circle class="scroll-ring-track" cx="18" cy="18" r="15"></circle>
+        <circle class="scroll-ring-fill" id="scrollRingFill" cx="18" cy="18" r="15"></circle>
+      </svg>
+      <span class="scroll-top-arrow">↑</span>
+    </span>
+  </button>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

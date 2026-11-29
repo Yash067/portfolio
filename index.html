@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yash Harne — Quality Analyst &amp; QA Automation Portfolio</title>
+  <meta name="description" content="Portfolio of Yash Harne, Quality Analyst specializing in Playwright + TypeScript automation, AI-accelerated testing workflows, REST API validation, and cross-platform Web &amp; Mobile QA." />
+  <script src="theme-init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Animated Background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Clean Top Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>yash<span class="accent">.qa</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="qa-community.html">QA Community</a>
+        <a href="explorations.html">Explorations</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-band">
+      <div class="hero container">
+      <div class="hero-content reveal">
+        <div class="status-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Quality Analyst · 3+ Years · Playwright &amp; AI-Accelerated QA</span>
+        </div>
+
+        <h1>
+          Hi, I’m <span class="gradient-text">Yash Harne</span>.<br />
+          Shipping reliable software through disciplined QA.
+        </h1>
+
+        <p class="hero-subtitle">
+          QA Automation &amp; Functional Quality Engineer across Compliance SaaS, HR-Tech, and EdTech.
+          Combining 5,000+ designed test cases, 2,000+ resolved defects, and 50+ production releases with a
+          500+ Playwright &amp; TypeScript automation suite built using AI-assisted workflows.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">
+            Explore Projects
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="contact.html" class="btn btn-secondary">Get in Touch</a>
+        </div>
+
+        <div class="hero-badges">
+          <span>Playwright</span>
+          <span>TypeScript</span>
+          <span>Claude AI / Code</span>
+          <span>Postman / REST</span>
+          <span>Python</span>
+          <span>Web &amp; Mobile QA</span>
+        </div>
+      </div>
+
+      <!-- Interactive Live QA Test Runner Animation -->
+      <div class="hero-terminal reveal" data-delay="120">
+        <div class="terminal-window">
+          <div class="terminal-header">
+            <div class="terminal-dots" aria-hidden="true">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot blue"></span>
+            </div>
+            <span class="terminal-title">ezycomp-suite — playwright &amp; api</span>
+            <button class="rerun-btn" id="rerunTestsBtn" type="button">
+              ↻ Re-run Suite
+            </button>
+          </div>
+
+          <div class="terminal-body">
+            <div class="terminal-cmd">
+              <span class="prompt">$</span>
+              <span id="typedCommand">npx playwright test --grep @smoke</span>
+              <span class="cursor" aria-hidden="true"></span>
+            </div>
+
+            <div class="suite-progress-wrap">
+              <div class="suite-progress-track">
+                <div class="suite-progress-fill" id="suiteProgressFill"></div>
+              </div>
+              <span class="suite-progress-label" id="suiteProgressLabel">Running...</span>
+            </div>
+
+            <ul class="test-log" id="testLog" aria-live="polite"></ul>
+
+            <div class="terminal-summary" id="terminalSummary">
+              <div><strong class="pass-text">6 passed</strong> · 0 failed · 0 leaked</div>
+              <div class="mono-muted">15 Roles Verified</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- About: Impact Metrics, Bio & Track Record -->
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <div class="metrics-grid">
+        <article class="metric-card reveal">
+          <div class="metric-value">
+            <span class="counter" data-target="500" data-suffix="+">0</span>
+          </div>
+          <p class="metric-label">Playwright E2E Tests Automated</p>
+        </article>
+
+        <article class="metric-card reveal" data-delay="80">
+          <div class="metric-value">
+            <span class="counter" data-target="5000" data-suffix="+">0</span>
+          </div>
+          <p class="metric-label">Test Cases Designed</p>
+        </article>
+
+        <article class="metric-card reveal" data-delay="160">
+          <div class="metric-value">
+            <span class="counter" data-target="2000" data-suffix="+">0</span>
+          </div>
+          <p class="metric-label">Defects Logged &amp; Resolved</p>
+        </article>
+
+        <article class="metric-card reveal" data-delay="240">
+          <div class="metric-value">
+            <span class="counter" data-target="50" data-suffix="+">0</span>
+          </div>
+          <p class="metric-label">Production Releases Delivered</p>
+        </article>
+      </div>
+
+      <div class="about-wrap about-layout">
+        <div class="section-head about-sticky reveal">
+          <span class="eyebrow">About &amp; Experience</span>
+          <h2>End-to-End Quality Ownership</h2>
+          <p>
+            B.E. in Information Technology (CGPA 7.97/10) with 3+ years of hands-on QA ownership across
+            6+ web and mobile products. Promoted within 6 months at Jombay and entrusted with test-lead
+            responsibilities mentoring junior QA engineers while scaling Playwright automation at CIEL HR Services.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content glass-card">
+              <div class="timeline-meta">
+                <span class="timeline-role">Quality Analyst · CIEL HR Services Pvt. Ltd.</span>
+                <span class="timeline-date">Apr 2026 — Present · Remote</span>
+              </div>
+              <p>
+                Internal transfer from parent group Jombay / Nextleap. Owned end-to-end QA for the
+                <strong>Ezycomp</strong> Compliance Management SaaS platform and built a 500+ Playwright + TypeScript
+                (POM) automation suite across 5 modules and 15 user roles using Claude Code. Validated HRMS
+                REST API integrations in Postman, cut manual test-data prep by ~70% with Python generators,
+                tested <strong>BD Buddy</strong> AI invoice responses for zero cross-client leakage, and validated
+                <strong>ProSculpt</strong> multi-portal workflows.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal" data-delay="100">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content glass-card">
+              <div class="timeline-meta">
+                <span class="timeline-role">Quality Analyst · Jombay (Nextleap Career Solutions)</span>
+                <span class="timeline-date">Apr 2024 — Apr 2026 · Pune</span>
+              </div>
+              <p>
+                Promoted from Associate QA within 6 months and entrusted with QA test-lead responsibilities —
+                mentoring and allocating daily tasks for a junior QA engineer (including leave &amp; payroll
+                coordination). Owned cross-platform Web, Android &amp; iOS quality across <strong>iDev Journey (LMS)</strong>,
+                the <strong>Assessment &amp; Proctoring Platform</strong>, enterprise <strong>Bulk Email/WhatsApp</strong>
+                campaigns, and <strong>Engagement Survey</strong>.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal" data-delay="150">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content glass-card">
+              <div class="timeline-meta">
+                <span class="timeline-role">Associate QA · Jombay (Nextleap Career Solutions)</span>
+                <span class="timeline-date">Oct 2023 — Apr 2024 · Pune</span>
+              </div>
+              <p>
+                Executed functional, regression, cross-browser, and mobile test cases across Web &amp; Mobile
+                applications, managed defect lifecycles in JIRA &amp; MantisBT, and supported the
+                <strong>WLP Open Program</strong> live interview drives and Python web scraping — earning
+                promotion to Quality Analyst in 6 months.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section">
+      <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Education</span>
+        <h2>Academic Background</h2>
+        <p>Engineering foundations in Information Technology alongside secondary and higher-secondary credentials.</p>
+      </div>
+
+      <div class="education-grid">
+        <article class="edu-card glass-card reveal">
+          <div class="edu-top">
+            <span class="badge badge-blue">B.E. · IT</span>
+            <span class="edu-score">CGPA: 7.97 / 10</span>
+          </div>
+          <h3>B.E. in Information Technology</h3>
+          <p class="edu-school">K. K. Wagh Institute of Engineering Education &amp; Research, Nashik</p>
+          <p>
+            Savitribai Phule Pune University (SPPU) · Graduated 2023 (72.20%). Completed Persistent Martian
+            Internship (2022), Google Cloud Ready Program (2022), and co-authored an IJCRT research paper (June 2023).
+          </p>
+          <div class="tag-row">
+            <span>SPPU University</span>
+            <span>2023</span>
+            <span>72.20%</span>
+          </div>
+        </article>
+
+        <article class="edu-card glass-card reveal" data-delay="80">
+          <div class="edu-top">
+            <span class="badge badge-cyan">HSC · Class XII</span>
+            <span class="edu-score">65.54%</span>
+          </div>
+          <h3>Higher Secondary Certificate (HSC)</h3>
+          <p class="edu-school">Swami Vivekanand Junior College</p>
+          <p>
+            Maharashtra State Board of Secondary &amp; Higher Secondary Education, Pune. Built core foundations in
+            mathematics, physics, and computer science concepts.
+          </p>
+          <div class="tag-row">
+            <span>Maharashtra State Board</span>
+            <span>Class XII</span>
+            <span>65.54%</span>
+          </div>
+        </article>
+
+        <article class="edu-card glass-card reveal" data-delay="160">
+          <div class="edu-top">
+            <span class="badge badge-indigo">SSC · Class X</span>
+            <span class="edu-score">86.00%</span>
+          </div>
+          <h3>Secondary School Certificate (SSC)</h3>
+          <p class="edu-school">Abhinav Vidyalaya (Madhyamik)</p>
+          <p>
+            Maharashtra State Board of Secondary &amp; Higher Secondary Education, Pune. Strong academic grounding in
+            science, mathematics, and analytical problem-solving.
+          </p>
+          <div class="tag-row">
+            <span>Maharashtra State Board</span>
+            <span>Class X</span>
+            <span>86.00%</span>
+          </div>
+        </article>
+      </div>
+      </div>
+    </section>
+
+    <!-- Core Skills Section -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Core Engineering Stack</span>
+        <h2>Full-Spectrum Quality &amp; Automation Skills</h2>
+        <p>From structured STLC planning and multi-platform exploratory testing to AI-accelerated Playwright frameworks.</p>
+      </div>
+
+      <div class="skills-grid">
+        <article class="glass-card reveal">
+          <div class="card-icon">⚡</div>
+          <h3>Automation &amp; AI-Accelerated QA</h3>
+          <p>Maintainable Page Object Model suites, cross-browser regression scripts, and synthetic test-data tooling.</p>
+          <div class="tag-row">
+            <span>Playwright</span>
+            <span>TypeScript</span>
+            <span>Page Object Model</span>
+            <span>Claude AI / Code</span>
+            <span>Python Scripting</span>
+            <span>Git / GitHub</span>
+          </div>
+        </article>
+
+        <article class="glass-card reveal" data-delay="80">
+          <div class="card-icon">🔌</div>
+          <h3>API &amp; Data Integrity Testing</h3>
+          <p>Validating REST payloads, auth boundaries, HRMS integrations, and multi-tenant AI chatbot data isolation.</p>
+          <div class="tag-row">
+            <span>Postman</span>
+            <span>REST APIs</span>
+            <span>JSON Validation</span>
+            <span>RBAC &amp; Auth</span>
+            <span>Status Codes</span>
+            <span>MySQL / SQL</span>
+          </div>
+        </article>
+
+        <article class="glass-card reveal" data-delay="160">
+          <div class="card-icon">📱</div>
+          <h3>Manual &amp; Cross-Platform QA</h3>
+          <p>Deep functional, integration, UAT, and mobile validation across Android, iOS, and desktop browsers.</p>
+          <div class="tag-row">
+            <span>Functional &amp; Regression</span>
+            <span>Smoke &amp; Sanity</span>
+            <span>UAT</span>
+            <span>Android &amp; iOS</span>
+            <span>Cross-Browser</span>
+            <span>STLC / SDLC</span>
+          </div>
+        </article>
+
+        <article class="glass-card reveal" data-delay="240">
+          <div class="card-icon">🧭</div>
+          <h3>QA Process, Tools &amp; Leadership</h3>
+          <p>Agile/Scrum delivery, defect triage, release sign-offs, and mentoring junior QA engineers.</p>
+          <div class="tag-row">
+            <span>JIRA</span>
+            <span>MantisBT</span>
+            <span>Agile / Scrum</span>
+            <span>Test Plan Design</span>
+            <span>Java / OOPS</span>
+            <span>QA Mentoring</span>
+          </div>
+        </article>
+      </div>
+      </div>
+    </section>
+
+    <!-- Featured QA & Engineering Projects -->
+    <section id="projects" class="section">
+      <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Selected Work</span>
+        <h2>QA Case Studies &amp; Engineering Projects</h2>
+        <p>Filter by area and inspect the testing strategy, defect prevention, or architecture behind each project.</p>
+      </div>
+
+      <div class="filter-bar reveal" role="tablist" aria-label="Filter projects">
+        <button class="filter-btn active" type="button" data-filter="all">All Projects</button>
+        <button class="filter-btn" type="button" data-filter="automation">Automation &amp; AI</button>
+        <button class="filter-btn" type="button" data-filter="platform">Web &amp; Mobile QA</button>
+        <button class="filter-btn" type="button" data-filter="engineering">Engineering &amp; ML</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <!-- Project 1 -->
+        <article class="project-card glass-card reveal" data-category="automation">
+          <div class="project-top">
+            <span class="badge badge-blue">Playwright · POM</span>
+            <span class="project-metric">500+ Tests · 15 Roles</span>
+          </div>
+          <h3>Ezycomp — Compliance SaaS Automation</h3>
+          <p>
+            Built a Playwright + TypeScript Page Object Model suite covering Compliance, Audit, Licenses,
+            Notice &amp; Litigations, and State Register Generation (Shops &amp; Establishments, CLRA, Factory Registers),
+            paired with Postman HRMS API checks and Python test-data generators (~70% faster prep).
+          </p>
+          <div class="tag-row">
+            <span>Playwright</span>
+            <span>TypeScript</span>
+            <span>Claude Code</span>
+            <span>Postman</span>
+            <span>Python</span>
+          </div>
+          <div class="project-actions">
+            <button class="btn-link open-modal-btn" type="button" data-modal-type="project" data-key="ezycomp">
+              Inspect Test Architecture →
+            </button>
+            <span class="project-scope">CIEL HR Services</span>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card glass-card reveal" data-category="automation" data-delay="80">
+          <div class="project-top">
+            <span class="badge badge-cyan">AI QA · Data Integrity</span>
+            <span class="project-metric">0 Cross-Client Leaks</span>
+          </div>
+          <h3>BD Buddy — Invoice Intelligence AI Chatbot</h3>
+          <p>
+            Validated AI-generated invoice responses across multi-entity client datasets. Designed edge-case
+            and adversarial prompts to verify strict tenant isolation, citation accuracy, and resilient error
+            handling under ambiguous queries.
+          </p>
+          <div class="tag-row">
+            <span>AI Validation</span>
+            <span>Multi-Tenant QA</span>
+            <span>Edge-Case Design</span>
+            <span>Data Integrity</span>
+          </div>
+          <div class="project-actions">
+            <button class="btn-link open-modal-btn" type="button" data-modal-type="project" data-key="bdbuddy">
+              Inspect Test Strategy →
+            </button>
+            <span class="project-scope">CIEL HR Services</span>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card glass-card reveal" data-category="platform">
+          <div class="project-top">
+            <span class="badge badge-indigo">LMS · Cross-Platform</span>
+            <span class="project-metric">Web · Android · iOS</span>
+          </div>
+          <h3>iDev Journey — Learning Management Platform</h3>
+          <p>
+            Owned cross-platform regression for B2B &amp; B2C enterprise learners (HiPo talent to CXOs).
+            Verified learning paths, 360° feedback, Zoom integration, dynamic certificates, POC dashboards,
+            and bulk score exports.
+          </p>
+          <div class="tag-row">
+            <span>Android &amp; iOS</span>
+            <span>Cross-Browser</span>
+            <span>Zoom &amp; 360°</span>
+            <span>Export Accuracy</span>
+          </div>
+          <div class="project-actions">
+            <button class="btn-link open-modal-btn" type="button" data-modal-type="project" data-key="idev">
+              Inspect QA Coverage →
+            </button>
+            <span class="project-scope">Jombay</span>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card glass-card reveal" data-category="platform" data-delay="80">
+          <div class="project-top">
+            <span class="badge badge-amber">High-Stakes Flows</span>
+            <span class="project-metric">Video · Proctoring</span>
+          </div>
+          <h3>Assessment &amp; Proctoring Platform</h3>
+          <p>
+            Led end-to-end testing of async &amp; live video interviews, psychometric, aptitude, and
+            inbox-simulation tests. Verified timer precision, response capture, proctoring signals, and
+            automatic submission on timeout across devices.
+          </p>
+          <div class="tag-row">
+            <span>Video Interviews</span>
+            <span>Timer Integrity</span>
+            <span>Proctoring</span>
+            <span>Mobile &amp; Web</span>
+          </div>
+          <div class="project-actions">
+            <button class="btn-link open-modal-btn" type="button" data-modal-type="project" data-key="assessment">
+              Inspect Test Scenarios →
+            </button>
+            <span class="project-scope">Jombay</span>
+          </div>
+        </article>
+
+        <!-- Project 5 -->
+        <article class="project-card glass-card reveal" data-category="platform">
+          <div class="project-top">
+            <span class="badge badge-cyan">Multi-Portal · Web &amp; Mobile</span>
+            <span class="project-metric">4 Portals · E2E QA</span>
+          </div>
+          <h3>ProSculpt — Talent Acquisition Platform</h3>
+          <p>
+            Validated end-to-end Talent Acquisition and assessment workflows across Admin, College, Student,
+            and Employer portals on Web and Mobile — covering job postings, student profiles, placements,
+            course creation, and payment integration.
+          </p>
+          <div class="tag-row">
+            <span>RBAC Portals</span>
+            <span>Web &amp; Mobile</span>
+            <span>Payments</span>
+            <span>Regression</span>
+          </div>
+          <div class="project-actions">
+            <button class="btn-link open-modal-btn" type="button" data-modal-type="project" data-key="prosculpt">
+              Inspect QA Scope →
+            </button>
+            <span class="project-scope">CIEL HR Services</span>
+          </div>
+        </article>
+
+        <!-- Project 6 -->
+        <article class="project-card glass-card reveal" data-category="engineering" data-delay="80">
+          <div class="project-top">
+            <span class="badge badge-blue">Python · ML · Java</span>
+            <span class="project-metric">IJCRT Published</span>
+          </div>
+          <h3>CKD Ensemble ML &amp; Engineering Apps</h3>
+          <p>
+            Built a Chronic Kidney Disease predictor (Logistic Regression, Random Forest, Soft Voting
+            Classifier in Python/Flask) published in IJCRT (June 2023), alongside a Java Android GATE MCQ
+            app and Java J-Frame Electricity Billing System.
+          </p>
+          <div class="tag-row">
+            <span>Python &amp; Flask</span>
+            <span>Scikit-Learn</span>
+            <span>Java &amp; Android</span>
+            <span>IJCRT Paper</span>
+          </div>
+          <div class="project-actions">
+            <button class="btn-link open-modal-btn" type="button" data-modal-type="project" data-key="ckd">
+              Inspect Project Details →
+            </button>
+            <div class="project-links-inline">
+              <a class="btn-link muted" href="https://github.com/Yash067/CKD-Prediction" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              <a class="btn-link muted" href="https://ijcrt.org/viewfull.php?&p_id=IJCRT2306626" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="yearNow"></span> Yash Harne · <a class="footer-link" href="blogs.html">Blogs</a> · <a class="footer-link" href="qa-community.html">QA Community</a> · <a class="footer-link" href="explorations.html">Explorations</a> · <a class="footer-link" href="contact.html">Contact</a> · Built with HTML, CSS &amp; Vanilla JS.</p>
+    </div>
+  </footer>
+
+  <!-- Shared Modal for Case Studies & Blogs -->
+  <div class="modal-backdrop" id="projectModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-cyan" id="modalBadge">Details</span>
+          <h3 id="modalTitle">Details</h3>
+        </div>
+        <button class="icon-btn" id="closeModalBtn" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="modalSummary"></p>
+        <h4 id="modalHeading1">Key Highlight</h4>
+        <p id="modalHighlight" class="modal-highlight"></p>
+        <h4 id="modalHeading2">Sample Implementation</h4>
+        <pre class="code-block"><code id="modalCode"></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Up Button -->
+  <button class="scroll-top-btn" id="scrollTopBtn" type="button" aria-label="Scroll back to top" hidden>
+    <span class="scroll-ring" aria-hidden="true">
+      <svg viewBox="0 0 36 36" width="36" height="36">
+        <circle class="scroll-ring-track" cx="18" cy="18" r="15"></circle>
+        <circle class="scroll-ring-fill" id="scrollRingFill" cx="18" cy="18" r="15"></circle>
+      </svg>
+      <span class="scroll-top-arrow">↑</span>
+    </span>
+  </button>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
