@@ -332,10 +332,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initProjectFilters();
   initModal();
   initCustomSelects();
+  initCharCounters();
   initContactInteractions();
   initCommunityForm();
-  initExplorations();
-  initBlogForm();
 
   const yearEl = document.getElementById("yearNow");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -585,7 +584,7 @@ function initScrollReveal() {
         observer.unobserve(entry.target);
       });
     },
-    { threshold: 0.14 }
+    { threshold: 0.05 }
   );
 
   reveals.forEach((el) => observer.observe(el));
@@ -670,6 +669,37 @@ function initModal() {
   });
 }
 
+function getSelectValue(selectId, fallback = "") {
+  const select = document.getElementById(selectId);
+  if (!select) return fallback;
+  if (select.value === "__custom__") {
+    const customInput = select.parentElement?.querySelector(".custom-select-input");
+    return customInput?.value.trim() || "";
+  }
+  return select.value.trim() || fallback;
+}
+
+const OWNER_EMAIL = "harneyash067@gmail.com";
+
+function openMailtoDraft({ subject, lines, feedbackEl, toastMsg }) {
+  const cleanLines = lines.filter((line) => line !== null && line !== undefined);
+  const mailtoUrl = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(cleanLines.join("\n"))}`;
+
+  if (feedbackEl) {
+    feedbackEl.style.color = "var(--accent-text)";
+    feedbackEl.replaceChildren();
+    feedbackEl.appendChild(document.createTextNode("✓ Opening your email app... "));
+    const link = document.createElement("a");
+    link.href = mailtoUrl;
+    link.className = "footer-link";
+    link.textContent = "Open email draft ↗";
+    feedbackEl.appendChild(link);
+  }
+  showToast(toastMsg || "Opening pre-filled email draft...");
+  window.location.href = mailtoUrl;
+  return mailtoUrl;
+}
+
 function initContactInteractions() {
   const form = document.getElementById("contactForm");
   const feedback = document.getElementById("formFeedback");
@@ -696,8 +726,18 @@ function initContactInteractions() {
     const name = document.getElementById("senderName")?.value.trim();
     const email = document.getElementById("senderEmail")?.value.trim();
     const company = document.getElementById("senderCompany")?.value.trim();
-    const topic = document.getElementById("senderTopic")?.value || "";
+    const topicSelect = document.getElementById("senderTopic");
+    const topic = getSelectValue("senderTopic");
     const msg = document.getElementById("senderMsg")?.value.trim();
+
+    if (topicSelect?.value === "__custom__" && !topic) {
+      if (feedback) {
+        feedback.style.color = "var(--amber)";
+        feedback.textContent = "Please enter your custom inquiry topic.";
+      }
+      topicSelect.parentElement?.querySelector(".custom-select-input")?.focus();
+      return;
+    }
 
     if (!name || !email || !msg || !email.includes("@")) {
       if (feedback) {
@@ -707,15 +747,22 @@ function initContactInteractions() {
       return;
     }
 
-    const metaParts = [topic, company].filter(Boolean);
-    const metaSuffix = metaParts.length ? ` (${metaParts.join(" · ")})` : "";
-    if (feedback) {
-      feedback.style.color = "var(--accent-text)";
-      feedback.textContent = `✓ Message validated${metaSuffix}! Use harneyash067@gmail.com or connect on LinkedIn.`;
-    }
-    showToast("Message validated (static portfolio preview)");
+    const subject = topic ? `Portfolio Contact: ${topic} (${name})` : `Portfolio Contact from ${name}`;
+    openMailtoDraft({
+      subject,
+      lines: [
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Company / Team: ${company || "Not provided"}`,
+        `Inquiry Topic: ${topic}`,
+        "",
+        "Message:",
+        msg,
+      ],
+      feedbackEl: feedback,
+      toastMsg: "Opening pre-filled contact email...",
+    });
     form.reset();
-    document.getElementById("senderTopic")?.dispatchEvent(new Event("change"));
   });
 }
 
@@ -772,6 +819,18 @@ function initCustomSelects() {
     menu.setAttribute("role", "listbox");
     menu.hidden = true;
 
+    const hasCustomOption = Array.from(select.options).some((opt) => opt.value === "__custom__");
+    let customInput = null;
+    if (hasCustomOption) {
+      customInput = document.createElement("input");
+      customInput.type = "text";
+      customInput.className = "custom-select-input";
+      customInput.hidden = true;
+      customInput.maxLength = Number(select.dataset.customMaxlength || 60);
+      customInput.placeholder = select.dataset.customPlaceholder || "Type your own value...";
+      customInput.setAttribute("aria-label", select.dataset.customPlaceholder || "Custom value");
+    }
+
     const syncUI = () => {
       const selectedOpt = select.options[select.selectedIndex] || select.options[0];
       valueSpan.textContent = selectedOpt ? selectedOpt.textContent : "";
@@ -780,6 +839,13 @@ function initCustomSelects() {
         li.classList.toggle("selected", isSelected);
         li.setAttribute("aria-selected", String(isSelected));
       });
+      if (customInput) {
+        const isCustom = select.value === "__custom__";
+        customInput.hidden = !isCustom;
+        customInput.required = isCustom;
+        if (!isCustom) customInput.value = "";
+        customInput.dispatchEvent(new Event("sync-counter"));
+      }
     };
 
     Array.from(select.options).forEach((opt) => {
@@ -793,7 +859,11 @@ function initCustomSelects() {
         select.dispatchEvent(new Event("change", { bubbles: true }));
         syncUI();
         closeAll();
-        trigger.focus();
+        if (opt.value === "__custom__" && customInput) {
+          customInput.focus();
+        } else {
+          trigger.focus();
+        }
       });
       menu.appendChild(li);
     });
@@ -802,6 +872,7 @@ function initCustomSelects() {
     select.tabIndex = -1;
     select.parentNode.insertBefore(wrapper, select.nextSibling);
     wrapper.append(trigger, menu);
+    if (customInput) wrapper.appendChild(customInput);
     allWrappers.push(wrapper);
     syncUI();
 
@@ -828,7 +899,10 @@ function initCustomSelects() {
     });
 
     select.addEventListener("change", syncUI);
-    select.form?.addEventListener("reset", () => setTimeout(syncUI, 0));
+    select.form?.addEventListener("reset", () => {
+      if (customInput) customInput.value = "";
+      setTimeout(syncUI, 0);
+    });
   });
 
   document.addEventListener("click", (e) => {
@@ -842,357 +916,84 @@ function initCustomSelects() {
   });
 }
 
+function initCharCounters() {
+  const fields = Array.from(document.querySelectorAll("input[maxlength], textarea[maxlength]"));
+  if (fields.length === 0) return;
+
+  fields.forEach((inputEl) => {
+    const max = Number(inputEl.getAttribute("maxlength"));
+    if (!Number.isFinite(max) || max <= 0) return;
+
+    const counter = document.createElement("span");
+    counter.className = "char-count";
+    counter.setAttribute("aria-live", "polite");
+
+    const update = () => {
+      const len = inputEl.value.length;
+      counter.textContent = `${len} / ${max}`;
+      counter.hidden = inputEl.hidden;
+      counter.classList.toggle("near-limit", len >= Math.floor(max * 0.85));
+    };
+
+    inputEl.insertAdjacentElement("afterend", counter);
+    update();
+
+    inputEl.addEventListener("input", update);
+    inputEl.addEventListener("sync-counter", update);
+    inputEl.form?.addEventListener("reset", () => setTimeout(update, 0));
+  });
+}
+
 function initCommunityForm() {
   const form = document.getElementById("communityForm");
-  const feed = document.getElementById("communityFeed");
   const feedback = document.getElementById("communityFeedback");
-  if (!form || !feed) return;
+  if (!form) return;
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
+    const title = document.getElementById("contribTitle")?.value.trim();
     const name = document.getElementById("contribName")?.value.trim();
-    const company = document.getElementById("contribCompany")?.value.trim();
-    const topic = document.getElementById("contribTopic")?.value.trim() || "QA Experience";
+    const company = document.getElementById("contribCompany")?.value.trim() || "";
+    const shareType = getSelectValue("contribType");
+    const topic = getSelectValue("contribTopic");
+    const readTime = getSelectValue("contribReadTime");
     const lesson = document.getElementById("contribLesson")?.value.trim();
+    const agreeEl = document.getElementById("contribAgree");
 
-    if (!name || !lesson) {
+    if (!title || !name || !lesson || !shareType || !topic || !readTime) {
       if (feedback) {
         feedback.style.color = "var(--amber)";
-        feedback.textContent = "Please add your name and a QA experience or lesson to share.";
+        feedback.textContent = "Please fill out title, name, dropdown fields (including custom text if selected), and summary.";
       }
       return;
     }
 
-    const card = document.createElement("article");
-    card.className = "glass-card community-entry reveal in-view";
-
-    const top = document.createElement("div");
-    top.className = "project-top";
-
-    const badge = document.createElement("span");
-    badge.className = "badge badge-indigo";
-    badge.textContent = topic;
-
-    const author = document.createElement("span");
-    author.className = "entry-author";
-    const authorStrong = document.createElement("strong");
-    authorStrong.textContent = name;
-    author.appendChild(authorStrong);
-    if (company) {
-      author.appendChild(document.createTextNode(` · ${company}`));
-    }
-
-    const body = document.createElement("p");
-    body.textContent = lesson;
-
-    top.append(badge, author);
-    card.append(top, body);
-    feed.prepend(card);
-
-    if (feedback) {
-      feedback.style.color = "var(--accent-text)";
-      feedback.textContent = "✓ Added to the community wall (in-session preview).";
-    }
-    showToast("Added QA experience to the community wall");
-    form.reset();
-  });
-}
-
-function initExplorations() {
-  const grid = document.getElementById("explorationsGrid");
-  const form = document.getElementById("explorationForm");
-  const feedback = document.getElementById("explorationFeedback");
-  const countEl = document.getElementById("listedTechCount");
-  const copyBtn = document.getElementById("copyStackBtn");
-  const clearBtn = document.getElementById("clearExplorationsBtn");
-
-  if (!grid) return;
-
-  const STORAGE_KEY = "yash-portfolio-explorations";
-  const CATEGORY_META = {
-    lang: { label: "Languages & Web", badgeClass: "badge-blue" },
-    backend: { label: "Backend, Cloud & DB", badgeClass: "badge-cyan" },
-    devtools: { label: "AI, ML & Dev Tools", badgeClass: "badge-amber" },
-  };
-
-  const readSaved = () => {
-    try {
-      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
-  };
-
-  const writeSaved = (items) => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-    } catch {
-      // Ignore storage errors
-    }
-  };
-
-  const updateMeta = () => {
-    const total = grid.querySelectorAll(".exploration-card").length;
-    if (countEl) countEl.textContent = String(total);
-    if (clearBtn) clearBtn.hidden = readSaved().length === 0;
-  };
-
-  const applyActiveFilter = () => {
-    const activeBtn = document.querySelector(".filter-btn.active");
-    const activeFilter = activeBtn?.dataset.filter || "all";
-    grid.querySelectorAll("[data-category]").forEach((card) => {
-      const match = activeFilter === "all" || card.dataset.category === activeFilter;
-      card.classList.toggle("hidden", !match);
-    });
-  };
-
-  const createCustomCard = (item) => {
-    const meta = CATEGORY_META[item.category] || CATEGORY_META.devtools;
-    const card = document.createElement("article");
-    card.className = "exploration-card glass-card reveal in-view";
-    card.dataset.category = item.category;
-    card.dataset.customId = item.id;
-
-    const top = document.createElement("div");
-    top.className = "project-top";
-
-    const badge = document.createElement("span");
-    badge.className = `badge ${meta.badgeClass}`;
-    badge.textContent = meta.label;
-
-    const level = document.createElement("span");
-    level.className = "project-metric";
-    level.textContent = item.level;
-
-    top.append(badge, level);
-
-    const title = document.createElement("h3");
-    title.textContent = item.name;
-
-    const desc = document.createElement("p");
-    desc.textContent = item.summary;
-
-    const tagsWrap = document.createElement("div");
-    tagsWrap.className = "tag-row";
-    const tags = item.tags.length > 0 ? item.tags : [meta.label];
-    tags.forEach((tag) => {
-      const span = document.createElement("span");
-      span.textContent = tag;
-      tagsWrap.appendChild(span);
-    });
-
-    const actions = document.createElement("div");
-    actions.className = "project-actions";
-
-    const scope = document.createElement("span");
-    scope.className = "project-scope";
-    scope.textContent = "Listed by You";
-
-    const removeBtn = document.createElement("button");
-    removeBtn.type = "button";
-    removeBtn.className = "remove-custom-btn";
-    removeBtn.textContent = "✕ Remove";
-    removeBtn.addEventListener("click", () => {
-      const next = readSaved().filter((entry) => entry.id !== item.id);
-      writeSaved(next);
-      card.remove();
-      updateMeta();
-      showToast(`Removed ${item.name}`);
-    });
-
-    actions.append(scope, removeBtn);
-    card.append(top, title, desc, tagsWrap, actions);
-    return card;
-  };
-
-  readSaved().forEach((item) => {
-    grid.appendChild(createCustomCard(item));
-  });
-  updateMeta();
-
-  form?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = document.getElementById("expToolName")?.value.trim();
-    const category = document.getElementById("expCategory")?.value || "devtools";
-    const level = document.getElementById("expLevel")?.value || "Hands-On Scripting";
-    const rawTags = document.getElementById("expTags")?.value || "";
-    const summary = document.getElementById("expSummary")?.value.trim();
-
-    if (!name || !summary) {
+    if (!agreeEl?.checked) {
       if (feedback) {
         feedback.style.color = "var(--amber)";
-        feedback.textContent = "Please enter a tool/technology name and a brief description.";
+        feedback.textContent = "Please check the consent box confirming you agree to share your information.";
       }
+      agreeEl?.focus();
       return;
     }
 
-    const tags = rawTags
-      .split(",")
-      .map((t) => t.trim())
-      .filter(Boolean)
-      .slice(0, 5);
-
-    const item = {
-      id: `custom-${Date.now()}`,
-      name,
-      category,
-      level,
-      tags,
-      summary,
-    };
-
-    const saved = readSaved();
-    saved.push(item);
-    writeSaved(saved);
-
-    grid.appendChild(createCustomCard(item));
-    applyActiveFilter();
-    updateMeta();
-
-    if (feedback) {
-      feedback.style.color = "var(--accent-text)";
-      feedback.textContent = `✓ Added "${name}" to your exploration list.`;
-    }
-    showToast(`Added ${name} to Explorations`);
-    form.reset();
-  });
-
-  copyBtn?.addEventListener("click", async () => {
-    const lines = Array.from(grid.querySelectorAll(".exploration-card")).map((card) => {
-      const name = card.querySelector("h3")?.textContent?.trim() || "";
-      const level = card.querySelector(".project-metric")?.textContent?.trim() || "";
-      const summary = card.querySelector("p")?.textContent?.trim() || "";
-      return `- **${name}** (${level}): ${summary}`;
+    openMailtoDraft({
+      subject: `QA Community Submission (${shareType}): ${title}`,
+      lines: [
+        `Title: ${title}`,
+        `Author Name: ${name}`,
+        `Company Name: ${company || "Not provided"}`,
+        `Share As: ${shareType}`,
+        `Topic Category: ${topic}`,
+        `Read Time: ${readTime}`,
+        "Consent Confirmed: Yes, I agree to publicly share my name, company (if provided), and this QA experience or blog information.",
+        "",
+        "Summary & Key Takeaway:",
+        lesson,
+      ],
+      feedbackEl: feedback,
+      toastMsg: "Opening pre-filled QA Community email...",
     });
-    const markdown = `## Hands-On Dev Tools & Tech Explorations\n${lines.join("\n")}`;
-    try {
-      await navigator.clipboard.writeText(markdown);
-      showToast("Copied Markdown tech list to clipboard");
-    } catch {
-      showToast(`Prepared ${lines.length} tech items`);
-    }
-  });
-
-  clearBtn?.addEventListener("click", () => {
-    writeSaved([]);
-    grid.querySelectorAll("[data-custom-id]").forEach((el) => el.remove());
-    updateMeta();
-    showToast("Cleared custom exploration entries");
-  });
-}
-
-function initBlogForm() {
-  const form = document.getElementById("blogForm");
-  const grid = document.getElementById("blogsGrid");
-  const feedback = document.getElementById("blogFeedback");
-  const countEl = document.getElementById("blogCount");
-  if (!form || !grid) return;
-
-  const BLOG_CATEGORY_META = {
-    automation: { label: "Automation & AI", badgeClass: "badge-blue" },
-    data: { label: "Python & Data", badgeClass: "badge-cyan" },
-    reliability: { label: "Security & Reliability", badgeClass: "badge-indigo" },
-  };
-
-  const getInitials = (name) => {
-    const parts = name.trim().split(/\s+/).filter(Boolean);
-    if (parts.length === 0) return "QA";
-    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-    return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
-  };
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const title = document.getElementById("blogTitle")?.value.trim();
-    const author = document.getElementById("blogAuthorName")?.value.trim();
-    const company = document.getElementById("blogCompanyName")?.value.trim() || "";
-    const category = document.getElementById("blogCategory")?.value || "automation";
-    const readTime = document.getElementById("blogReadTime")?.value || "4 min read";
-    const summary = document.getElementById("blogSummary")?.value.trim();
-
-    if (!title || !author || !summary) {
-      if (feedback) {
-        feedback.style.color = "var(--amber)";
-        feedback.textContent = "Please fill out the article title, author name, and summary.";
-      }
-      return;
-    }
-
-    const meta = BLOG_CATEGORY_META[category] || BLOG_CATEGORY_META.automation;
-    const itemKey = `blog-custom-${Date.now()}`;
-    MODAL_ITEMS[itemKey] = {
-      badge: company ? `Blog · ${author} · ${company}` : `Blog · ${author}`,
-      title,
-      summary,
-      heading1: "Key Article Takeaway",
-      highlight: summary,
-      heading2: "Author & Topic",
-      code: `Author   : ${author}${company ? `\nCompany  : ${company}` : ""}\nCategory : ${meta.label}\nLength   : ${readTime}`,
-    };
-
-    const card = document.createElement("article");
-    card.className = "blog-card glass-card reveal in-view";
-    card.dataset.category = category;
-
-    const topMeta = document.createElement("div");
-    topMeta.className = "blog-meta";
-    const badge = document.createElement("span");
-    badge.className = `badge ${meta.badgeClass}`;
-    badge.textContent = meta.label;
-    const readSpan = document.createElement("span");
-    readSpan.className = "blog-read";
-    readSpan.textContent = readTime;
-    topMeta.append(badge, readSpan);
-
-    const h3 = document.createElement("h3");
-    h3.textContent = title;
-
-    const desc = document.createElement("p");
-    desc.textContent = summary;
-
-    const authorBox = document.createElement("div");
-    authorBox.className = "blog-author";
-
-    const avatar = document.createElement("span");
-    avatar.className = "author-avatar";
-    avatar.setAttribute("aria-hidden", "true");
-    avatar.textContent = getInitials(author);
-
-    const authorMeta = document.createElement("div");
-    authorMeta.className = "author-meta";
-    const authorName = document.createElement("span");
-    authorName.className = "author-name";
-    authorName.textContent = author;
-    const authorCompany = document.createElement("span");
-    authorCompany.className = "author-company";
-    authorCompany.textContent = company;
-    authorMeta.append(authorName, authorCompany);
-    authorBox.append(avatar, authorMeta);
-
-    const btn = document.createElement("button");
-    btn.className = "btn-link open-modal-btn";
-    btn.type = "button";
-    btn.dataset.modalType = "blog";
-    btn.dataset.key = itemKey;
-    btn.textContent = "Read Article →";
-
-    card.append(topMeta, h3, desc, authorBox, btn);
-    grid.prepend(card);
-
-    const activeFilter = document.querySelector(".filter-btn.active")?.dataset.filter || "all";
-    grid.querySelectorAll("[data-category]").forEach((c) => {
-      c.classList.toggle("hidden", activeFilter !== "all" && c.dataset.category !== activeFilter);
-    });
-
-    if (countEl) {
-      countEl.textContent = String(grid.querySelectorAll(".blog-card").length);
-    }
-    if (feedback) {
-      feedback.style.color = "var(--accent-text)";
-      feedback.textContent = `✓ Published "${title}" (in-session preview).`;
-    }
-    showToast(`Published "${title}"`);
     form.reset();
   });
 }

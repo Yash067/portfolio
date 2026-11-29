@@ -74,17 +74,17 @@
       <div class="hero-content reveal">
         <div class="status-pill">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span>QA Community · Shared Field Lessons &amp; Mentoring</span>
+          <span>QA Community · Shared Experiences &amp; Community Blogs</span>
         </div>
 
         <h1>
-          Real-World <span class="gradient-text">QA Experiences</span><br />
-          from Shipping 50+ Releases.
+          Community <span class="gradient-text">QA Experiences</span><br />
+          &amp; Shared Blogs.
         </h1>
 
         <p class="hero-subtitle">
-          A dedicated QA community space sharing lessons from 5,000+ designed test cases, 2,000+ resolved defects,
-          500+ Playwright tests, and mentoring junior QA engineers across SaaS, AI, and mobile platforms.
+          A collaborative QA community space featuring real-world field experiences, bug hunts, and blogs shared by
+          fellow QA engineers across teams, alongside lessons from 5,000+ test cases and 50+ releases.
         </p>
 
         <div class="hero-cta">
@@ -92,7 +92,7 @@
             Explore QA Experiences
             <span aria-hidden="true">→</span>
           </a>
-          <a href="#community-share" class="btn btn-secondary">Share Your Story</a>
+          <a href="#community-share" class="btn btn-secondary">Share Experience or Blog</a>
           <a href="index.html" class="btn btn-secondary">← Portfolio Home</a>
         </div>
       </div>
@@ -289,66 +289,82 @@
       </div>
     </section>
 
-    <!-- Community Experience Wall & Submission -->
+    <!-- Community Submission Section -->
     <section id="community-share" class="section">
       <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Community Wall</span>
-        <h2>Share a QA Experience or Lesson</h2>
-        <p>Exchange practical QA takeaways with peers — add a testing lesson below to preview it on the community board.</p>
-      </div>
+      <div class="contact-box glass-card reveal">
+        <div class="contact-info">
+          <span class="eyebrow">Community Submissions</span>
+          <h2>Share a QA Experience or Community Blog</h2>
+          <p>
+            Have a memorable bug hunt, test strategy, or QA community blog you would like to share? Fill out the
+            form with your details and submit — it opens your email app pre-filled so we can review and publish it.
+          </p>
 
-      <div class="community-wall-grid">
-        <div class="community-feed" id="communityFeed">
-          <article class="glass-card community-entry reveal">
-            <div class="project-top">
-              <span class="badge badge-blue">Automation &amp; AI</span>
-              <span class="entry-author"><strong>Yash Harne</strong> · CIEL HR Services</span>
-            </div>
-            <p>
-              Always keep a tiny smoke suite runnable against fresh seed data before touching UI assertions —
-              90% of flaky test investigations turn out to be dirty test state rather than selector issues.
-            </p>
-          </article>
-
-          <article class="glass-card community-entry reveal" data-delay="80">
-            <div class="project-top">
-              <span class="badge badge-cyan">API &amp; Mobile QA</span>
-              <span class="entry-author"><strong>Yash Harne</strong> · Jombay</span>
-            </div>
-            <p>
-              When testing integrations between two systems (like HRMS to Compliance), validate both the happy
-              sync in Postman and negative boundary payloads like missing IDs or duplicate submissions.
-            </p>
-          </article>
+          <div class="contact-details">
+            <span>📧 Sends to: harneyash067@gmail.com</span>
+            <span>✓ Includes public sharing consent</span>
+          </div>
         </div>
 
-        <form class="contact-form glass-card reveal" id="communityForm" novalidate>
-          <h3>Post to Community Wall</h3>
+        <form class="contact-form" id="communityForm" novalidate>
+          <h3>Share an Experience or Blog</h3>
+          <div class="field">
+            <label for="contribTitle">Title / Headline</label>
+            <input id="contribTitle" name="title" type="text" maxlength="120" placeholder="e.g., Designing Deterministic API Contract Tests" required />
+          </div>
           <div class="field-row">
             <div class="field">
-              <label for="contribName">Your Name</label>
-              <input id="contribName" name="name" type="text" placeholder="e.g., Priya Sharma" required />
+              <label for="contribName">Author Name</label>
+              <input id="contribName" name="name" type="text" maxlength="80" placeholder="e.g., Priya Sharma" required />
             </div>
             <div class="field">
-              <label for="contribCompany">Company Name</label>
-              <input id="contribCompany" name="company" type="text" placeholder="e.g., CIEL HR Services" />
+              <label for="contribCompany">Company Name (Optional)</label>
+              <input id="contribCompany" name="company" type="text" maxlength="100" placeholder="e.g., CIEL HR Services" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="contribType">Share As</label>
+              <select id="contribType" name="type" data-custom-select="true" data-custom-placeholder="Enter share type (e.g., Case Study)..." data-custom-maxlength="40">
+                <option value="QA Experience">QA Experience</option>
+                <option value="Community Blog">Community Blog</option>
+                <option value="__custom__">Type your own...</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="contribReadTime">Read Time</label>
+              <select id="contribReadTime" name="readTime" data-custom-select="true" data-custom-placeholder="Enter read time (e.g., 8 min read)..." data-custom-maxlength="25">
+                <option value="2 min read">2 min read</option>
+                <option value="3 min read" selected>3 min read</option>
+                <option value="4 min read">4 min read</option>
+                <option value="5 min read">5 min read</option>
+                <option value="6 min read">6 min read</option>
+                <option value="__custom__">Type your own...</option>
+              </select>
             </div>
           </div>
           <div class="field">
-            <label for="contribTopic">QA Category</label>
-            <select id="contribTopic" name="topic" data-custom-select="true">
-              <option value="Bug Hunt">Bug Hunt</option>
+            <label for="contribTopic">Topic Category</label>
+            <select id="contribTopic" name="topic" data-custom-select="true" data-custom-placeholder="Type custom topic category..." data-custom-maxlength="50">
               <option value="Automation & AI">Automation &amp; AI</option>
+              <option value="Bug Hunt">Bug Hunt</option>
+              <option value="Python & Data">Python &amp; Data</option>
               <option value="API & Mobile QA">API &amp; Mobile QA</option>
+              <option value="Security & Reliability">Security &amp; Reliability</option>
               <option value="Leadership & Process">Leadership &amp; Process</option>
+              <option value="__custom__">Type your own...</option>
             </select>
           </div>
           <div class="field">
-            <label for="contribLesson">Your QA Experience / Lesson</label>
-            <textarea id="contribLesson" name="lesson" rows="4" placeholder="Share a memorable bug, test strategy, or mentoring lesson..." required></textarea>
+            <label for="contribLesson">Summary &amp; Key Takeaway</label>
+            <textarea id="contribLesson" name="lesson" rows="3" maxlength="600" placeholder="Summarize the QA challenge, bug hunt, or engineering takeaway..." required></textarea>
           </div>
-          <button class="btn btn-primary full-width" type="submit">Add to Community Wall</button>
+          <label class="consent-check" for="contribAgree">
+            <input id="contribAgree" name="agree" type="checkbox" required />
+            <span>I agree to publicly share my name, company (if provided), and this QA experience or blog information on this page.</span>
+          </label>
+          <button class="btn btn-primary full-width" type="submit">Submit via Email →</button>
           <p class="form-note" id="communityFeedback" role="status"></p>
         </form>
       </div>

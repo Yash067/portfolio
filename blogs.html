@@ -74,17 +74,17 @@
         <div class="hero-content reveal">
           <div class="status-pill">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span>Technical Blogs · QA Automation, Python &amp; AI Testing</span>
+            <span>By Yash Harne · QA Automation, Python &amp; AI Testing</span>
           </div>
 
           <h1>
-            Engineering <span class="gradient-text">Blogs</span><br />
+            My Engineering <span class="gradient-text">Blogs</span><br />
             &amp; QA Deep Dives.
           </h1>
 
           <p class="hero-subtitle">
-            Articles distilled from real production quality work — scaling Playwright POM suites with Claude Code,
-            building Python test-data generators, securing multi-entity AI chatbots, and testing timed mobile assessments.
+            Articles written and shared by me from real production quality work — scaling Playwright POM suites with
+            Claude Code, building Python test-data generators, securing multi-entity AI chatbots, and testing timed mobile assessments.
           </p>
 
           <div class="hero-cta">
@@ -92,7 +92,7 @@
               Browse Articles
               <span aria-hidden="true">→</span>
             </a>
-            <a href="#add-blog" class="btn btn-secondary">+ Add Article</a>
+            <a href="qa-community.html" class="btn btn-secondary">Visit QA Community</a>
             <a href="index.html" class="btn btn-secondary">← Portfolio Home</a>
           </div>
         </div>
@@ -128,9 +128,12 @@
     <section id="blog-list" class="section section-alt">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Blogs</span>
+          <span class="eyebrow">Personal Blogs</span>
           <h2>Technical Blogs &amp; QA Articles</h2>
-          <p>Filter articles by engineering area and read full takeaways and implementation walkthroughs.</p>
+          <p>
+            Articles shared by Yash Harne. Looking to share your own QA experience or community blog? Visit the
+            <a class="footer-link" href="qa-community.html#community-share">QA Community wall →</a>
+          </p>
         </div>
 
         <div class="filter-bar reveal" role="tablist" aria-label="Filter blogs">
@@ -228,73 +231,6 @@
               Read Article →
             </button>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Add Blog Article Section -->
-    <section id="add-blog" class="section">
-      <div class="container">
-        <div class="contact-box glass-card reveal">
-          <div class="contact-info">
-            <span class="eyebrow">Publish Article</span>
-            <h2>Add a New Blog Post with Author Details</h2>
-            <p>
-              Draft a new QA article or engineering takeaway on the right. Each published card displays the
-              author&rsquo;s name along with their company name when provided.
-            </p>
-            <div class="exploration-stats">
-              <div class="stat-pill">
-                <strong id="blogCount">4</strong> Published Articles
-              </div>
-            </div>
-          </div>
-
-          <form class="contact-form" id="blogForm" novalidate>
-            <div class="field">
-              <label for="blogTitle">Article Title</label>
-              <input id="blogTitle" name="title" type="text" placeholder="e.g., Designing Deterministic API Contract Tests" required />
-            </div>
-
-            <div class="field-row">
-              <div class="field">
-                <label for="blogAuthorName">Author Name</label>
-                <input id="blogAuthorName" name="author" type="text" placeholder="e.g., Yash Harne" required />
-              </div>
-              <div class="field">
-                <label for="blogCompanyName">Company Name (Optional)</label>
-                <input id="blogCompanyName" name="company" type="text" placeholder="e.g., CIEL HR Services" />
-              </div>
-            </div>
-
-            <div class="field-row">
-              <div class="field">
-                <label for="blogCategory">Topic Category</label>
-                <select id="blogCategory" name="category" data-custom-select="true">
-                  <option value="automation">Automation &amp; AI</option>
-                  <option value="data">Python &amp; Data</option>
-                  <option value="reliability">Security &amp; Reliability</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="blogReadTime">Read Time</label>
-                <select id="blogReadTime" name="readTime" data-custom-select="true">
-                  <option value="3 min read">3 min read</option>
-                  <option value="4 min read">4 min read</option>
-                  <option value="5 min read">5 min read</option>
-                  <option value="6 min read">6 min read</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="blogSummary">Article Summary &amp; Takeaway</label>
-              <textarea id="blogSummary" name="summary" rows="3" placeholder="Summarize the engineering challenge and key QA takeaway..." required></textarea>
-            </div>
-
-            <button class="btn btn-primary full-width" type="submit">Publish Blog Card</button>
-            <p class="form-note" id="blogFeedback" role="status"></p>
-          </form>
         </div>
       </div>
     </section>

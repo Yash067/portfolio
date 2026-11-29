@@ -164,35 +164,36 @@
             <div class="field-row">
               <div class="field">
                 <label for="senderName">Your Name</label>
-                <input id="senderName" name="name" type="text" placeholder="Alex Mercer" required />
+                <input id="senderName" name="name" type="text" maxlength="80" placeholder="Alex Mercer" required />
               </div>
               <div class="field">
                 <label for="senderEmail">Email Address</label>
-                <input id="senderEmail" name="email" type="email" placeholder="alex@company.com" required />
+                <input id="senderEmail" name="email" type="email" maxlength="120" placeholder="alex@company.com" required />
               </div>
             </div>
 
             <div class="field-row">
               <div class="field">
                 <label for="senderCompany">Company / Team (Optional)</label>
-                <input id="senderCompany" name="company" type="text" placeholder="e.g., Acme SaaS Engineering" />
+                <input id="senderCompany" name="company" type="text" maxlength="100" placeholder="e.g., Acme SaaS Engineering" />
               </div>
               <div class="field">
                 <label for="senderTopic">Inquiry Topic</label>
-                <select id="senderTopic" name="topic" data-custom-select="true">
+                <select id="senderTopic" name="topic" data-custom-select="true" data-custom-placeholder="Type your custom inquiry topic..." data-custom-maxlength="60">
                   <option value="Full-Time QA / SDET Role">Full-Time QA / SDET Role</option>
                   <option value="Playwright &amp; AI Automation">Playwright &amp; AI Automation</option>
                   <option value="QA Community &amp; Mentoring">QA Community &amp; Mentoring</option>
                   <option value="General Message">General Message</option>
+                  <option value="__custom__">Type your own...</option>
                 </select>
               </div>
             </div>
 
             <div class="field">
               <label for="senderMsg">Message</label>
-              <textarea id="senderMsg" name="message" rows="4" placeholder="Tell me about your team, product, or QA role..." required></textarea>
+              <textarea id="senderMsg" name="message" rows="4" maxlength="1000" placeholder="Tell me about your team, product, or QA role..." required></textarea>
             </div>
-            <button class="btn btn-primary full-width" type="submit">Send Message</button>
+            <button class="btn btn-primary full-width" type="submit">Send via Email →</button>
             <p class="form-note" id="formFeedback" role="status"></p>
           </form>
         </div>

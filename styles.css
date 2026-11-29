@@ -1286,6 +1286,37 @@ html[data-theme="light"] .select-trigger {
   font-size: 0.8rem;
 }
 
+.select-option[data-value="__custom__"] {
+  border-top: 1px solid var(--border);
+  margin-top: 0.25rem;
+  padding-top: 0.6rem;
+  color: var(--accent-2);
+}
+
+.custom-select-input {
+  margin-top: 0.5rem;
+}
+
+.custom-select-input[hidden] {
+  display: none;
+}
+
+.char-count {
+  align-self: flex-end;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 0.1rem;
+}
+
+.char-count[hidden] {
+  display: none;
+}
+
+.char-count.near-limit {
+  color: var(--amber);
+}
+
 /* QA Community Page */
 .community-panel h3 {
   margin: 0 0 1rem;
@@ -1320,24 +1351,7 @@ html[data-theme="light"] .select-trigger {
   color: var(--text-muted);
 }
 
-.community-wall-grid {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 1.5rem;
-  align-items: start;
-}
-
-.community-feed {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.community-entry p {
-  margin-bottom: 0;
-}
-
-.community-wall-grid .contact-form h3 {
+.contact-box .contact-form h3 {
   margin: 0 0 0.25rem;
 }
 
@@ -1351,44 +1365,48 @@ html[data-theme="light"] .select-trigger {
   text-decoration: underline;
 }
 
-/* Explorations Page */
+/* Shared Form Grid & Consent Checkbox */
 .field-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
 }
 
-.exploration-stats {
-  margin: 1.15rem 0 1.25rem;
-}
-
-.stat-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.45rem 0.9rem;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  color: var(--accent-text);
-  font-family: var(--font-mono);
+.consent-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.35);
   font-size: 0.85rem;
-}
-
-.remove-custom-btn {
-  background: none;
-  border: none;
-  padding: 0;
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
+  line-height: 1.45;
   color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+html[data-theme="light"] .consent-check {
+  background: rgba(241, 245, 249, 0.85);
+}
+
+.consent-check:hover {
+  border-color: var(--accent);
+}
+
+.consent-check input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  margin: 0.15rem 0 0;
+  accent-color: var(--accent);
   cursor: pointer;
 }
 
-.remove-custom-btn:hover {
-  color: var(--amber);
-  text-decoration: underline;
+.consent-check input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
 }
 
 .form-note {
@@ -1677,7 +1695,6 @@ html[data-theme="light"] .scroll-top-btn {
   .explorations-grid,
   .blogs-grid,
   .education-grid,
-  .community-wall-grid,
   .contact-box {
     grid-template-columns: minmax(0, 1fr);
   }

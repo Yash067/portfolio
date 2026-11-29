@@ -84,8 +84,7 @@
 
         <p class="hero-subtitle">
           While my core craft is Quality Engineering, building real apps, scripts, ML prototypes, and cloud labs
-          gives me sharper debugging intuition. Here is the dev stack I work with — plus an interactive list to
-          log new tools as I explore them.
+          gives me sharper debugging intuition. Here is the hands-on development stack and tooling I build with.
         </p>
 
         <div class="hero-cta">
@@ -93,7 +92,6 @@
             Explore Listed Tech
             <span aria-hidden="true">→</span>
           </a>
-          <a href="#add-exploration" class="btn btn-secondary">+ Add Dev Tool</a>
           <a href="index.html" class="btn btn-secondary">← Portfolio Home</a>
         </div>
       </div>
@@ -117,8 +115,8 @@
               <span>Hands-on Google Cloud labs and REST architecture improve integration and auth testing.</span>
             </li>
             <li>
-              <strong>Living Exploration Log</strong>
-              <span>Add new dev tools below — persisted locally in your browser and exportable as Markdown.</span>
+              <strong>Continuous Engineering Growth</strong>
+              <span>Applying languages, databases, cloud labs, and AI coding workflows to solve real product issues.</span>
             </li>
           </ul>
         </div>
@@ -132,7 +130,7 @@
       <div class="section-head reveal">
         <span class="eyebrow">Listed Skills &amp; Dev Stack</span>
         <h2>Development Tools &amp; Tech Explorations</h2>
-        <p>Filter hands-on languages, backend tools, cloud labs, and AI/ML explorations, or add your own below.</p>
+        <p>Filter hands-on languages, backend tools, cloud labs, and AI/ML explorations.</p>
       </div>
 
       <div class="filter-bar reveal" role="tablist" aria-label="Filter dev explorations">
@@ -291,76 +289,6 @@
             <a class="btn-link muted" href="https://ijcrt.org/viewfull.php?&p_id=IJCRT2306626" target="_blank" rel="noopener noreferrer">IJCRT ↗</a>
           </div>
         </article>
-      </div>
-      </div>
-    </section>
-
-    <!-- Interactive Add / Manage Dev Explorations -->
-    <section id="add-exploration" class="section">
-      <div class="container">
-      <div class="contact-box glass-card reveal">
-        <div class="contact-info">
-          <span class="eyebrow">Maintain Your List</span>
-          <h2>List Down New Dev Tools &amp; Explorations</h2>
-          <p>
-            Exploring Docker, CI/CD pipelines, Next.js, or FastAPI next? Add any development tool or
-            hands-on skill on the right — it appends straight to the grid above and saves locally in your browser.
-          </p>
-
-          <div class="exploration-stats">
-            <div class="stat-pill">
-              <strong id="listedTechCount">6</strong> Listed Technologies
-            </div>
-          </div>
-
-          <div class="hero-cta">
-            <button class="btn btn-primary" id="copyStackBtn" type="button">
-              📋 Copy Listed Stack (Markdown)
-            </button>
-            <button class="btn btn-secondary" id="clearExplorationsBtn" type="button" hidden>
-              ↺ Clear Custom Items
-            </button>
-          </div>
-        </div>
-
-        <form class="contact-form" id="explorationForm" novalidate>
-          <div class="field">
-            <label for="expToolName">Tool / Technology Name</label>
-            <input id="expToolName" name="tool" type="text" placeholder="e.g., Docker &amp; GitHub Actions" required />
-          </div>
-
-          <div class="field-row">
-            <div class="field">
-              <label for="expCategory">Category</label>
-              <select id="expCategory" name="category" data-custom-select="true">
-                <option value="lang">Languages &amp; Web</option>
-                <option value="backend">Backend, Cloud &amp; DB</option>
-                <option value="devtools">AI, ML &amp; Dev Tools</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="expLevel">Hands-On Level</label>
-              <select id="expLevel" name="level" data-custom-select="true">
-                <option value="Built Project">Built Project</option>
-                <option value="Hands-On Scripting">Hands-On Scripting</option>
-                <option value="Currently Exploring">Currently Exploring</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="expTags">Tags (comma-separated, optional)</label>
-            <input id="expTags" name="tags" type="text" placeholder="e.g., Containers, YAML, CI" />
-          </div>
-
-          <div class="field">
-            <label for="expSummary">What I Built or Explored</label>
-            <textarea id="expSummary" name="summary" rows="3" placeholder="Briefly describe your hands-on project, script, or learning takeaway..." required></textarea>
-          </div>
-
-          <button class="btn btn-secondary full-width" type="submit">+ Add to Exploration List</button>
-          <p class="form-note" id="explorationFeedback" role="status"></p>
-        </form>
       </div>
       </div>
     </section>
