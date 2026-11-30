@@ -134,7 +134,7 @@
         <p>Filter real-world QA stories by discipline and inspect the context, root cause, and reusable takeaway.</p>
       </div>
 
-      <div class="filter-bar reveal" role="tablist" aria-label="Filter QA experiences">
+      <div class="filter-bar reveal" data-filter-target="experiencesGrid" role="tablist" aria-label="Filter QA experiences">
         <button class="filter-btn active" type="button" data-filter="all">All Experiences</button>
         <button class="filter-btn" type="button" data-filter="bugs">Bug Hunts</button>
         <button class="filter-btn" type="button" data-filter="automation">Automation &amp; AI</button>
@@ -289,8 +289,31 @@
       </div>
     </section>
 
+    <!-- Live Community Shared Blogs & Experiences -->
+    <section id="community-posts" class="section">
+      <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Community Wall</span>
+        <h2>Shared Community Blogs &amp; Experiences</h2>
+        <p>
+          Approved QA stories and community blogs shared by fellow engineers. Want to contribute?
+          <a class="footer-link" href="#community-share">Submit your entry below →</a>
+        </p>
+      </div>
+
+      <div class="filter-bar reveal" data-filter-target="communityPostsGrid" role="tablist" aria-label="Filter shared community posts">
+        <button class="filter-btn active" type="button" data-filter="all">All Posts</button>
+        <button class="filter-btn" type="button" data-filter="blog">Community Blogs</button>
+        <button class="filter-btn" type="button" data-filter="experience">QA Experiences</button>
+      </div>
+
+      <p class="community-status-note" id="communityPostsStatus" role="status">Loading community posts...</p>
+      <div class="blogs-grid" id="communityPostsGrid"></div>
+      </div>
+    </section>
+
     <!-- Community Submission Section -->
-    <section id="community-share" class="section">
+    <section id="community-share" class="section section-alt">
       <div class="container">
       <div class="contact-box glass-card reveal">
         <div class="contact-info">
@@ -298,11 +321,11 @@
           <h2>Share a QA Experience or Community Blog</h2>
           <p>
             Have a memorable bug hunt, test strategy, or QA community blog you would like to share? Fill out the
-            form with your details and submit — your entry is saved directly for review and community publishing.
+            form with your details and submit — once reviewed and approved, it goes live on the Community Wall above.
           </p>
 
           <div class="contact-details">
-            <span>📄 Saved directly for review</span>
+            <span>📄 Saved for review · Pending review → Live</span>
             <span>✓ Includes public sharing consent</span>
           </div>
         </div>

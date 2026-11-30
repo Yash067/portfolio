@@ -334,6 +334,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initCustomSelects();
   initCharCounters();
   initContactInteractions();
+  initCommunityPosts();
   initCommunityForm();
 
   const yearEl = document.getElementById("yearNow");
@@ -590,25 +591,39 @@ function initScrollReveal() {
   reveals.forEach((el) => observer.observe(el));
 }
 
+function applyCardFilter(cards, filter) {
+  cards.forEach((card) => {
+    const match = filter === "all" || card.dataset.category === filter;
+    card.classList.toggle("hidden", !match);
+    if (match) {
+      card.classList.add("in-view");
+    }
+  });
+}
+
 function initProjectFilters() {
-  const buttons = document.querySelectorAll(".filter-btn");
-  const getCards = () =>
-    document.querySelectorAll(
-      "#projectsGrid [data-category], #experiencesGrid [data-category], #explorationsGrid [data-category], #blogsGrid [data-category]"
-    );
+  const filterBars = Array.from(document.querySelectorAll(".filter-bar"));
+  if (filterBars.length === 0) return;
 
-  buttons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      buttons.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
+  filterBars.forEach((bar) => {
+    const buttons = Array.from(bar.querySelectorAll(".filter-btn"));
+    const targetId = bar.dataset.filterTarget;
 
-      const filter = btn.dataset.filter;
-      getCards().forEach((card) => {
-        const match = filter === "all" || card.dataset.category === filter;
-        card.classList.toggle("hidden", !match);
-        if (match) {
-          card.classList.add("in-view");
-        }
+    const getCards = () => {
+      if (targetId) {
+        const targetEl = document.getElementById(targetId);
+        return targetEl ? targetEl.querySelectorAll("[data-category]") : [];
+      }
+      return document.querySelectorAll(
+        "#projectsGrid [data-category], #experiencesGrid [data-category], #explorationsGrid [data-category], #blogsGrid [data-category]"
+      );
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        applyCardFilter(getCards(), btn.dataset.filter);
       });
     });
   });
@@ -680,7 +695,176 @@ function getSelectValue(selectId, fallback = "") {
 }
 
 const SUBMIT_ENDPOINT = "/api/submit";
+const COMMUNITY_ENDPOINT = "/api/community";
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function getAuthorInitials(name) {
+  const parts = String(name || "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (parts.length === 0) return "QA";
+  return parts
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join("");
+}
+
+function classifyCommunityCategory(shareType) {
+  const normalized = String(shareType || "").toLowerCase();
+  if (normalized.includes("blog")) return "blog";
+  if (normalized.includes("experience")) return "experience";
+  return "other";
+}
+
+function badgeClassForTopic(topic) {
+  const normalized = String(topic || "").toLowerCase();
+  if (normalized.includes("bug") || normalized.includes("mobile")) return "badge-amber";
+  if (normalized.includes("python") || normalized.includes("data")) return "badge-cyan";
+  if (normalized.includes("security") || normalized.includes("leadership")) return "badge-indigo";
+  return "badge-blue";
+}
+
+function truncatePreview(text, maxLen = 190) {
+  const str = String(text || "").trim();
+  if (str.length <= maxLen) return str;
+  const cut = str.slice(0, maxLen).replace(/\s+\S*$/, "");
+  return `${cut || str.slice(0, maxLen)}…`;
+}
+
+function createCommunityPostCard(post, modalKey) {
+  const card = document.createElement("article");
+  card.className = "blog-card glass-card reveal in-view";
+  card.dataset.category = classifyCommunityCategory(post.shareType);
+
+  const meta = document.createElement("div");
+  meta.className = "blog-meta";
+
+  const badge = document.createElement("span");
+  badge.className = `badge ${badgeClassForTopic(post.topic)}`;
+  badge.textContent = `${post.shareType} · ${post.topic}`;
+
+  const readEl = document.createElement("span");
+  readEl.className = "blog-read";
+  readEl.textContent = post.submittedAt
+    ? `${post.readTime} · ${post.submittedAt}`
+    : post.readTime;
+
+  meta.append(badge, readEl);
+
+  const titleEl = document.createElement("h3");
+  titleEl.textContent = post.title;
+
+  const summaryEl = document.createElement("p");
+  summaryEl.textContent = truncatePreview(post.lesson);
+
+  const authorWrap = document.createElement("div");
+  authorWrap.className = "blog-author";
+
+  const avatarEl = document.createElement("span");
+  avatarEl.className = "author-avatar";
+  avatarEl.setAttribute("aria-hidden", "true");
+  avatarEl.textContent = getAuthorInitials(post.name);
+
+  const authorMeta = document.createElement("div");
+  authorMeta.className = "author-meta";
+
+  const nameEl = document.createElement("span");
+  nameEl.className = "author-name";
+  nameEl.textContent = post.name;
+
+  const companyEl = document.createElement("span");
+  companyEl.className = "author-company";
+  companyEl.textContent = post.company || "";
+
+  authorMeta.append(nameEl, companyEl);
+  authorWrap.append(avatarEl, authorMeta);
+
+  const actionBtn = document.createElement("button");
+  actionBtn.className = "btn-link open-modal-btn";
+  actionBtn.type = "button";
+  actionBtn.dataset.modalType = "blog";
+  actionBtn.dataset.key = modalKey;
+  actionBtn.textContent = "Read Full Post →";
+
+  card.append(meta, titleEl, summaryEl, authorWrap, actionBtn);
+  return card;
+}
+
+async function initCommunityPosts() {
+  const grid = document.getElementById("communityPostsGrid");
+  const statusEl = document.getElementById("communityPostsStatus");
+  if (!grid || !statusEl) return;
+
+  try {
+    const response = await fetch(COMMUNITY_ENDPOINT, {
+      method: "GET",
+      headers: { Accept: "application/json" },
+      cache: "no-store",
+    });
+
+    let data = null;
+    try {
+      data = await response.json();
+    } catch {
+      // Handled below
+    }
+
+    if (!response.ok || !data?.ok || !Array.isArray(data.posts)) {
+      throw new Error(data?.error || "Could not load community posts.");
+    }
+
+    const posts = data.posts;
+    grid.replaceChildren();
+
+    if (posts.length === 0) {
+      statusEl.hidden = false;
+      statusEl.textContent =
+        "No live community posts yet. Once submitted entries are approved as Live, they will appear here!";
+      return;
+    }
+
+    const fragment = document.createDocumentFragment();
+    posts.forEach((post, idx) => {
+      const modalKey = `community-live-${idx}`;
+      const authorLine = post.company ? `${post.name} · ${post.company}` : post.name;
+
+      MODAL_ITEMS[modalKey] = {
+        badge: `${post.shareType} · ${post.topic}`,
+        title: post.title,
+        summary: post.lesson,
+        heading1: "Contributed By",
+        highlight: `${authorLine} · ${post.readTime}`,
+        heading2: "Submission Metadata",
+        code: [
+          `Share As  : ${post.shareType}`,
+          `Topic     : ${post.topic}`,
+          `Read Time : ${post.readTime}`,
+          `Published : ${post.submittedAt || "Community Wall"}`,
+        ].join("\n"),
+      };
+
+      fragment.appendChild(createCommunityPostCard(post, modalKey));
+    });
+
+    grid.appendChild(fragment);
+    statusEl.hidden = true;
+    statusEl.textContent = "";
+
+    const activeFilterBtn = document.querySelector(
+      '[data-filter-target="communityPostsGrid"] .filter-btn.active'
+    );
+    const activeFilter = activeFilterBtn?.dataset.filter || "all";
+    applyCardFilter(grid.querySelectorAll("[data-category]"), activeFilter);
+  } catch {
+    grid.replaceChildren();
+    statusEl.hidden = false;
+    statusEl.textContent =
+      window.location.protocol === "file:"
+        ? "Community posts load when hosted on Cloudflare Pages or wrangler pages dev."
+        : "Approved community posts will appear here once Google Sheets is connected.";
+  }
+}
 
 function setFormFeedback(feedbackEl, message, tone = "info") {
   if (!feedbackEl) return;

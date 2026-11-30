@@ -1,3 +1,9 @@
+import {
+  callAppsScript,
+  getAppsScriptConfig,
+  jsonResponse,
+} from "../_shared/apps-script.js";
+
 /**
  * Cloudflare Pages Function: POST /api/submit
  * Validates Contact and QA Community form submissions and forwards them
@@ -5,7 +11,6 @@
  */
 
 const MAX_BODY_BYTES = 16384;
-const UPSTREAM_TIMEOUT_MS = 12000;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const LIMITS = {
@@ -20,17 +25,6 @@ const LIMITS = {
   communityTopic: 50,
   lesson: 600,
 };
-
-function jsonResponse(data, status = 200, extraHeaders = {}) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store",
-      ...extraHeaders,
-    },
-  });
-}
 
 function readTextField(value, label, { required = false, maxLength = 200 } = {}) {
   if (value !== undefined && value !== null && typeof value !== "string") {
@@ -166,97 +160,6 @@ function validateSubmission(payload) {
   return { error: "Unsupported form type." };
 }
 
-async function postToGoogleAppsScript(scriptUrl, payload) {
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
-
-  try {
-    let response = await fetch(scriptUrl, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify(payload),
-      redirect: "manual",
-      signal: controller.signal,
-    });
-
-    // Google Apps Script executes doPost() and typically responds with 302 to
-    // script.googleusercontent.com/macros/echo?... which must be fetched via GET.
-    for (let hop = 0; hop < 3; hop++) {
-      if (![301, 302, 303].includes(response.status)) break;
-
-      const location = response.headers.get("location");
-      if (!location) break;
-
-      const nextUrl = new URL(location, scriptUrl);
-      if (nextUrl.hostname === "accounts.google.com") {
-        return {
-          ok: false,
-          error:
-            "Google Apps Script redirected to Google Sign-In. Set Web App 'Who has access' to 'Anyone'.",
-        };
-      }
-
-      if (nextUrl.protocol !== "https:") {
-        return {
-          ok: false,
-          error: "Google Apps Script returned an insecure redirect target.",
-        };
-      }
-
-      response = await fetch(nextUrl.toString(), {
-        method: "GET",
-        headers: { Accept: "application/json" },
-        redirect: "manual",
-        signal: controller.signal,
-      });
-    }
-
-    const responseText = await response.text();
-    let upstreamJson = null;
-    try {
-      upstreamJson = JSON.parse(responseText);
-    } catch {
-      console.error(
-        "Unexpected non-JSON response from Google Apps Script:",
-        response.status,
-        responseText.slice(0, 300)
-      );
-      return {
-        ok: false,
-        error:
-          "Google Sheets webhook returned an unexpected response. Verify Apps Script access is set to Anyone.",
-      };
-    }
-
-    if (!response.ok || !upstreamJson?.ok) {
-      console.error("Google Apps Script error:", response.status, upstreamJson);
-      return {
-        ok: false,
-        error: upstreamJson?.error || "Failed to save entry to Google Sheets.",
-      };
-    }
-
-    return {
-      ok: true,
-      sheet: upstreamJson.sheet || null,
-    };
-  } catch (err) {
-    console.error("Error forwarding submission to Google Apps Script:", err?.message || err);
-    const isTimeout = err?.name === "AbortError";
-    return {
-      ok: false,
-      error: isTimeout
-        ? "Saving timed out while reaching Google Sheets. Please try again."
-        : "Could not reach Google Sheets right now. Please try again later.",
-    };
-  } finally {
-    clearTimeout(timeoutId);
-  }
-}
-
 export async function onRequest({ request, env }) {
   if (request.method !== "POST") {
     return jsonResponse(
@@ -298,32 +201,9 @@ export async function onRequest({ request, env }) {
     return jsonResponse({ ok: false, error: validation.error }, 400);
   }
 
-  const scriptUrl = typeof env?.GOOGLE_SCRIPT_URL === "string" ? env.GOOGLE_SCRIPT_URL.trim() : "";
-  if (!scriptUrl) {
-    console.error("Missing GOOGLE_SCRIPT_URL environment variable.");
-    return jsonResponse(
-      { ok: false, error: "Google Sheets integration is not configured yet." },
-      500
-    );
-  }
-
-  let parsedScriptUrl;
-  try {
-    parsedScriptUrl = new URL(scriptUrl);
-  } catch {
-    console.error("Invalid GOOGLE_SCRIPT_URL environment variable format.");
-    return jsonResponse(
-      { ok: false, error: "Google Sheets integration is misconfigured." },
-      500
-    );
-  }
-
-  if (parsedScriptUrl.protocol !== "https:") {
-    console.error("GOOGLE_SCRIPT_URL must use https://");
-    return jsonResponse(
-      { ok: false, error: "Google Sheets integration is misconfigured." },
-      500
-    );
+  const config = getAppsScriptConfig(env);
+  if (!config.ok) {
+    return jsonResponse({ ok: false, error: config.error }, config.status);
   }
 
   const forwardPayload = {
@@ -331,14 +211,14 @@ export async function onRequest({ request, env }) {
     submittedAt: new Date().toISOString(),
     source: request.headers.get("origin") || request.headers.get("referer") || "cloudflare-pages",
   };
-
-  const scriptSecret =
-    typeof env?.GOOGLE_SCRIPT_SECRET === "string" ? env.GOOGLE_SCRIPT_SECRET.trim() : "";
-  if (scriptSecret) {
-    forwardPayload.secret = scriptSecret;
+  if (config.secret) {
+    forwardPayload.secret = config.secret;
   }
 
-  const result = await postToGoogleAppsScript(scriptUrl, forwardPayload);
+  const result = await callAppsScript(config.scriptUrl, {
+    method: "POST",
+    body: forwardPayload,
+  });
   if (!result.ok) {
     return jsonResponse({ ok: false, error: result.error }, 502);
   }
@@ -346,6 +226,6 @@ export async function onRequest({ request, env }) {
   return jsonResponse({
     ok: true,
     formType: validation.data.formType,
-    sheet: result.sheet,
+    sheet: result.data?.sheet || null,
   });
 }
