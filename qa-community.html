@@ -298,11 +298,11 @@
           <h2>Share a QA Experience or Community Blog</h2>
           <p>
             Have a memorable bug hunt, test strategy, or QA community blog you would like to share? Fill out the
-            form with your details and submit — it opens your email app pre-filled so we can review and publish it.
+            form with your details and submit — your entry is saved directly for review and community publishing.
           </p>
 
           <div class="contact-details">
-            <span>📧 Sends to: harneyash067@gmail.com</span>
+            <span>📄 Saved directly for review</span>
             <span>✓ Includes public sharing consent</span>
           </div>
         </div>
@@ -364,7 +364,11 @@
             <input id="contribAgree" name="agree" type="checkbox" required />
             <span>I agree to publicly share my name, company (if provided), and this QA experience or blog information on this page.</span>
           </label>
-          <button class="btn btn-primary full-width" type="submit">Submit via Email →</button>
+          <div class="hp-field" aria-hidden="true">
+            <label for="contribWebsite">Website</label>
+            <input id="contribWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <button class="btn btn-primary full-width" type="submit">Submit to QA Community →</button>
           <p class="form-note" id="communityFeedback" role="status"></p>
         </form>
       </div>

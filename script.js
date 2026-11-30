@@ -679,25 +679,90 @@ function getSelectValue(selectId, fallback = "") {
   return select.value.trim() || fallback;
 }
 
-const OWNER_EMAIL = "harneyash067@gmail.com";
+const SUBMIT_ENDPOINT = "/api/submit";
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function openMailtoDraft({ subject, lines, feedbackEl, toastMsg }) {
-  const cleanLines = lines.filter((line) => line !== null && line !== undefined);
-  const mailtoUrl = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(cleanLines.join("\n"))}`;
-
-  if (feedbackEl) {
+function setFormFeedback(feedbackEl, message, tone = "info") {
+  if (!feedbackEl) return;
+  if (tone === "error") {
+    feedbackEl.style.color = "var(--amber)";
+  } else if (tone === "pending") {
+    feedbackEl.style.color = "var(--text-muted)";
+  } else {
     feedbackEl.style.color = "var(--accent-text)";
-    feedbackEl.replaceChildren();
-    feedbackEl.appendChild(document.createTextNode("✓ Opening your email app... "));
-    const link = document.createElement("a");
-    link.href = mailtoUrl;
-    link.className = "footer-link";
-    link.textContent = "Open email draft ↗";
-    feedbackEl.appendChild(link);
   }
-  showToast(toastMsg || "Opening pre-filled email draft...");
-  window.location.href = mailtoUrl;
-  return mailtoUrl;
+  feedbackEl.textContent = message;
+}
+
+function validateCustomSelectField(selectId, label, feedbackEl) {
+  const select = document.getElementById(selectId);
+  const value = getSelectValue(selectId);
+  if (select?.value === "__custom__" && !value) {
+    setFormFeedback(feedbackEl, `Please enter your custom ${label}.`, "error");
+    select.parentElement?.querySelector(".custom-select-input")?.focus();
+    return null;
+  }
+  return value;
+}
+
+async function submitFormToSheet({
+  form,
+  submitBtn,
+  loadingLabel,
+  pendingMsg,
+  feedbackEl,
+  payload,
+  successMsg,
+  toastMsg,
+}) {
+  if (!form || form.dataset.submitting === "true") return;
+
+  const originalBtnText = submitBtn ? submitBtn.textContent : "";
+  form.dataset.submitting = "true";
+  form.setAttribute("aria-busy", "true");
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = loadingLabel;
+  }
+  setFormFeedback(feedbackEl, pendingMsg, "pending");
+
+  try {
+    const response = await fetch(SUBMIT_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+
+    let data = null;
+    try {
+      data = await response.json();
+    } catch {
+      // Non-JSON response handled below
+    }
+
+    if (!response.ok || !data?.ok) {
+      throw new Error(data?.error || "Could not save your submission right now. Please try again.");
+    }
+
+    setFormFeedback(feedbackEl, successMsg, "success");
+    showToast(toastMsg);
+    form.reset();
+  } catch (err) {
+    const isFileProtocol = window.location.protocol === "file:";
+    const fallbackMsg = isFileProtocol
+      ? "Cannot reach /api/submit from file://. Deploy to Cloudflare Pages or run wrangler pages dev."
+      : "Unable to save right now. Please try again or reach out directly via email.";
+    const message = err instanceof TypeError ? fallbackMsg : err?.message || fallbackMsg;
+    setFormFeedback(feedbackEl, message, "error");
+    showToast("Submission could not be saved.");
+  } finally {
+    delete form.dataset.submitting;
+    form.removeAttribute("aria-busy");
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
+    }
+  }
 }
 
 function initContactInteractions() {
@@ -721,48 +786,43 @@ function initContactInteractions() {
   bindCopyButton(document.getElementById("copyEmailBtn"));
   bindCopyButton(document.getElementById("copyPhoneBtn"));
 
-  form?.addEventListener("submit", (e) => {
+  form?.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const name = document.getElementById("senderName")?.value.trim();
-    const email = document.getElementById("senderEmail")?.value.trim();
-    const company = document.getElementById("senderCompany")?.value.trim();
-    const topicSelect = document.getElementById("senderTopic");
-    const topic = getSelectValue("senderTopic");
-    const msg = document.getElementById("senderMsg")?.value.trim();
+    const name = document.getElementById("senderName")?.value.trim() || "";
+    const email = document.getElementById("senderEmail")?.value.trim() || "";
+    const company = document.getElementById("senderCompany")?.value.trim() || "";
+    const topic = validateCustomSelectField("senderTopic", "inquiry topic", feedback);
+    if (topic === null) return;
+    const message = document.getElementById("senderMsg")?.value.trim() || "";
+    const website = document.getElementById("contactWebsite")?.value.trim() || "";
 
-    if (topicSelect?.value === "__custom__" && !topic) {
-      if (feedback) {
-        feedback.style.color = "var(--amber)";
-        feedback.textContent = "Please enter your custom inquiry topic.";
-      }
-      topicSelect.parentElement?.querySelector(".custom-select-input")?.focus();
+    if (!name || !email || !message || !topic || !EMAIL_REGEX.test(email)) {
+      setFormFeedback(
+        feedback,
+        "Please fill out your name, a valid email address, and a message.",
+        "error"
+      );
       return;
     }
 
-    if (!name || !email || !msg || !email.includes("@")) {
-      if (feedback) {
-        feedback.style.color = "var(--amber)";
-        feedback.textContent = "Please fill out your name, a valid email, and a message.";
-      }
-      return;
-    }
-
-    const subject = topic ? `Portfolio Contact: ${topic} (${name})` : `Portfolio Contact from ${name}`;
-    openMailtoDraft({
-      subject,
-      lines: [
-        `Name: ${name}`,
-        `Email: ${email}`,
-        `Company / Team: ${company || "Not provided"}`,
-        `Inquiry Topic: ${topic}`,
-        "",
-        "Message:",
-        msg,
-      ],
+    await submitFormToSheet({
+      form,
+      submitBtn: form.querySelector('button[type="submit"]'),
+      loadingLabel: "Sending message...",
+      pendingMsg: "Saving your message...",
       feedbackEl: feedback,
-      toastMsg: "Opening pre-filled contact email...",
+      payload: {
+        formType: "contact",
+        name,
+        email,
+        company,
+        topic,
+        message,
+        website,
+      },
+      successMsg: "✓ Message sent and saved! Thank you for reaching out — I will get back to you soon.",
+      toastMsg: "Message saved successfully!",
     });
-    form.reset();
   });
 }
 
@@ -949,52 +1009,61 @@ function initCommunityForm() {
   const feedback = document.getElementById("communityFeedback");
   if (!form) return;
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const title = document.getElementById("contribTitle")?.value.trim();
-    const name = document.getElementById("contribName")?.value.trim();
+    const title = document.getElementById("contribTitle")?.value.trim() || "";
+    const name = document.getElementById("contribName")?.value.trim() || "";
     const company = document.getElementById("contribCompany")?.value.trim() || "";
-    const shareType = getSelectValue("contribType");
-    const topic = getSelectValue("contribTopic");
-    const readTime = getSelectValue("contribReadTime");
-    const lesson = document.getElementById("contribLesson")?.value.trim();
+    const shareType = validateCustomSelectField("contribType", "share type", feedback);
+    if (shareType === null) return;
+    const readTime = validateCustomSelectField("contribReadTime", "read time", feedback);
+    if (readTime === null) return;
+    const topic = validateCustomSelectField("contribTopic", "topic category", feedback);
+    if (topic === null) return;
+    const lesson = document.getElementById("contribLesson")?.value.trim() || "";
     const agreeEl = document.getElementById("contribAgree");
+    const website = document.getElementById("contribWebsite")?.value.trim() || "";
 
     if (!title || !name || !lesson || !shareType || !topic || !readTime) {
-      if (feedback) {
-        feedback.style.color = "var(--amber)";
-        feedback.textContent = "Please fill out title, name, dropdown fields (including custom text if selected), and summary.";
-      }
+      setFormFeedback(
+        feedback,
+        "Please fill out title, name, dropdown fields (including custom text if selected), and summary.",
+        "error"
+      );
       return;
     }
 
     if (!agreeEl?.checked) {
-      if (feedback) {
-        feedback.style.color = "var(--amber)";
-        feedback.textContent = "Please check the consent box confirming you agree to share your information.";
-      }
+      setFormFeedback(
+        feedback,
+        "Please check the consent box confirming you agree to share your information.",
+        "error"
+      );
       agreeEl?.focus();
       return;
     }
 
-    openMailtoDraft({
-      subject: `QA Community Submission (${shareType}): ${title}`,
-      lines: [
-        `Title: ${title}`,
-        `Author Name: ${name}`,
-        `Company Name: ${company || "Not provided"}`,
-        `Share As: ${shareType}`,
-        `Topic Category: ${topic}`,
-        `Read Time: ${readTime}`,
-        "Consent Confirmed: Yes, I agree to publicly share my name, company (if provided), and this QA experience or blog information.",
-        "",
-        "Summary & Key Takeaway:",
-        lesson,
-      ],
+    await submitFormToSheet({
+      form,
+      submitBtn: form.querySelector('button[type="submit"]'),
+      loadingLabel: "Submitting...",
+      pendingMsg: "Saving your QA Community submission...",
       feedbackEl: feedback,
-      toastMsg: "Opening pre-filled QA Community email...",
+      payload: {
+        formType: "community",
+        title,
+        name,
+        company,
+        shareType,
+        readTime,
+        topic,
+        lesson,
+        agree: true,
+        website,
+      },
+      successMsg: "✓ Submitted! Your QA experience/blog has been saved for review.",
+      toastMsg: "QA Community submission saved!",
     });
-    form.reset();
   });
 }
 

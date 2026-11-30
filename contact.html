@@ -193,7 +193,11 @@
               <label for="senderMsg">Message</label>
               <textarea id="senderMsg" name="message" rows="4" maxlength="1000" placeholder="Tell me about your team, product, or QA role..." required></textarea>
             </div>
-            <button class="btn btn-primary full-width" type="submit">Send via Email →</button>
+            <div class="hp-field" aria-hidden="true">
+              <label for="contactWebsite">Website</label>
+              <input id="contactWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <button class="btn btn-primary full-width" type="submit">Send Message →</button>
             <p class="form-note" id="formFeedback" role="status"></p>
           </form>
         </div>

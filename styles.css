@@ -333,6 +333,12 @@ html[data-theme="light"] .gradient-text {
   transform: translateY(-2px);
 }
 
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .btn-primary {
   background: linear-gradient(135deg, var(--accent-strong) 0%, #0891b2 100%);
   color: #ffffff;
@@ -1414,6 +1420,16 @@ html[data-theme="light"] .consent-check {
   font-size: 0.85rem;
   min-height: 1.2em;
   color: var(--accent-text);
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* Footer */
