@@ -52,17 +52,19 @@ Personal QA & Automation portfolio built with static HTML, CSS, Vanilla JavaScri
 
 ## Publishing, Archiving & Deleting QA Community Blogs
 
-On the first submission for each form, `Code.gs` creates the tab and freezes/bolds row 1:
+On the first run (`doGet` or `doPost`), `Code.gs` creates the tabs, freezes/bolds row 1, and seeds the **`QA Community`** tab with the 6 default QA Experiences plus 4 sample Community Blogs & Shared Experiences marked **`Published`** (you can also run `resetAndSeedSheets` in the Apps Script editor to clear `Contact` and `QA Community` rows, apply the `Status` dropdown, and re-seed default posts as `Published`). If Google Sheets is not yet connected, `qa-community.html` automatically displays those 10 default posts as static fallback cards with 4-per-page pagination.
 
 - **`Contact` tab:** `Timestamp`, `Name`, `Email`, `Company / Team`, `Inquiry Topic`, `Message`, `Source`
-- **`QA Community` tab:** `Timestamp`, `Title`, `Author Name`, `Company`, `Share As`, `Topic Category`, `Read Time`, `Summary & Key Takeaway`, `Consent Confirmed`, `Status`, `Source`
+- **`QA Community` tab:** `Timestamp`, `Title`, `Author Name`, `Company`, `Share As`, `Topic Category`, `Read Time`, `Summary & Key Takeaway`, `Consent Confirmed`, `Status`, `Source`, `Email` *(kept private in the sheet; not displayed publicly)*
 
 In the **`QA Community`** tab, the **`Status`** column provides a dropdown with three states:
 
-- **`Pending review`** *(default for new submissions)* — Saved for review; hidden from `qa-community.html`.
-- **`Live`** — Shown on the **Shared Community Blogs & Experiences** section of `qa-community.html` (provided `Consent Confirmed` is `Yes`).
-- **`Archive`** — Hidden from `qa-community.html` while keeping the row in your Sheet. Changing an `Archive` row back to **`Live`** immediately restores it on the live page on refresh.
+- **`Pending review`** *(default for new form submissions)* — Saved for review; hidden from `qa-community.html`.
+- **`Published`** — Shown on the **Shared Community Blogs & Experiences** wall on `qa-community.html`.
+- **`Archive`** — Hidden from `qa-community.html` while keeping the row in your Sheet. Changing an `Archive` row back to **`Published`** immediately restores it on the live page on refresh.
 - **Delete:** Delete the row from the Google Sheet to remove it permanently.
+
+> **Form Input Behavior (`qa-community.html`):** All fields on the QA Community submission form are optional (at least one text field such as title, name, company, or summary must be filled so totally blank submissions aren't sent). **Share As** offers `QA Experience` (600-char summary limit) and `Community Blog` (2,000-char summary limit).
 
 ---
 

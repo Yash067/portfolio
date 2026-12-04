@@ -13,6 +13,7 @@
 </head>
 <body>
   <!-- Ambient Animated Background -->
+  <div class="bg-photo-backdrop" aria-hidden="true"></div>
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
   <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
@@ -71,7 +72,7 @@
     <!-- Blogs Hero -->
     <section class="hero-band">
       <div class="hero container">
-        <div class="hero-content reveal">
+        <div class="hero-content bento-tile bento-hero-main bento-hero-full reveal">
           <div class="status-pill">
             <span class="pulse-dot" aria-hidden="true"></span>
             <span>By Yash Harne · QA Automation, Python &amp; AI Testing</span>
@@ -95,10 +96,15 @@
             <a href="qa-community.html" class="btn btn-secondary">Visit QA Community</a>
             <a href="index.html" class="btn btn-secondary">← Portfolio Home</a>
           </div>
+
+          <div class="hero-submeta">
+            <span><strong>4</strong> Deep-Dive Articles</span>
+            <span><strong>Focus:</strong> Playwright · Python · AI QA · Mobile</span>
+          </div>
         </div>
 
         <div class="hero-terminal reveal" data-delay="120">
-          <div class="glass-card community-panel">
+          <div class="glass-card bento-featured community-panel">
             <span class="eyebrow">Topics &amp; Themes</span>
             <h3>What These Articles Cover</h3>
             <ul class="community-list">
@@ -143,7 +149,7 @@
           <button class="filter-btn" type="button" data-filter="reliability">Security &amp; Reliability</button>
         </div>
 
-        <div class="blogs-grid" id="blogsGrid">
+        <div class="blogs-grid bento-dynamic" id="blogsGrid">
           <article class="blog-card glass-card reveal" data-category="automation">
             <div class="blog-meta">
               <span class="badge badge-blue">Automation · AI</span>

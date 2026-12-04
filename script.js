@@ -163,88 +163,6 @@ export const test = base.extend<{ rolePage: (role: Role) => Promise<Page> }>({
 [✓] Automatic submission trigger at 00:00 without duplicate submissions
 [✓] Proctoring tab-switch / camera permission warnings across browsers`,
   },
-  "exp-tenant": {
-    badge: "QA Experience · AI",
-    title: "Preventing Cross-Client Leakage in Invoice AI Chatbots",
-    summary:
-      "While testing BD Buddy (invoice intelligence chatbot across multi-entity client accounts), standard positive queries looked accurate, so we focused on boundary queries that attempted to reference neighboring entities or aggregated totals.",
-    heading1: "Core Lesson Learned",
-    highlight:
-      "Never stop at single-tenant prompt checks for enterprise AI features: always pair expected-answer assertions with explicit cross-entity denial probes.",
-    heading2: "Reusable Community Playbook",
-    code: `1. Authenticate as Entity A -> request Entity B invoice IDs & summaries
-2. Probe ambiguous natural-language queries ("show last month's highest client total")
-3. Verify numerical totals match ground-truth ledger entries verbatim
-4. Assert safe refusal when requested records are outside user tenant scope`,
-  },
-  "exp-pom": {
-    badge: "QA Experience · Automation",
-    title: "Scaling Playwright + TypeScript with AI Without Brittle Suites",
-    summary:
-      "Automating 500+ test cases across 5 Ezycomp compliance modules and 15 user roles using Claude Code taught us that AI productivity depends heavily on clean human-designed boundaries.",
-    heading1: "Core Lesson Learned",
-    highlight:
-      "Keep Page Objects, role-scoped storageState fixtures, and test data strictly separate so AI-assisted script updates stay modular and reviewable in Git.",
-    heading2: "Framework Guardrails",
-    code: `// Structure enforced before AI-assisted authoring:
-pages/        -> Locators & module actions only (no test assertions)
-fixtures/     -> Pre-authenticated role sessions (15 compliance roles)
-tests/        -> Business assertions & edge-case coverage per module`,
-  },
-  "exp-timers": {
-    badge: "QA Experience · Mobile",
-    title: "Testing Countdown Timers & Auto-Submit on Real Devices",
-    summary:
-      "Across async/live video interviews and psychometric assessments, mobile OS throttling and backgrounding often behave very differently from desktop browser tabs.",
-    heading1: "Core Lesson Learned",
-    highlight:
-      "Always validate server-authoritative elapsed time after app backgrounding and intermittent offline transitions right before timer expiration.",
-    heading2: "Device Edge-Case Playbook",
-    code: `[✓] Background app for 90s on Android/iOS -> foreground & verify remaining time
-[✓] Drop network 10s before 00:00 -> reconnect & verify auto-submit idempotency
-[✓] Verify webcam/mic permission denial recovery in video interviews`,
-  },
-  "exp-lead": {
-    badge: "QA Experience · Leadership",
-    title: "Growing from Associate QA to Mentoring & Task Allocation",
-    summary:
-      "Moving from Associate QA to Quality Analyst in 6 months at Jombay and taking on test-lead responsibilities required shifting from solo ticket execution to enabling the team's overall quality cadence.",
-    heading1: "Core Lesson Learned",
-    highlight:
-      "Clear daily task scoping, pairing on tricky defect reproductions, and shared regression checklists raise both team throughput and individual confidence.",
-    heading2: "Test-Lead Daily Rhythm",
-    code: `1. Morning triage: prioritize high-risk regression flows & blocker bugs
-2. Task allocation: balance exploratory & scripted coverage across engineers
-3. Peer review: audit bug reports for clear repro steps & environment logs
-4. People ops: coordinate leave/payroll schedules smoothly with sprint goals`,
-  },
-  "exp-testdata": {
-    badge: "QA Experience · Scripting",
-    title: "Replacing Manual Spreadsheets with Python Test-Data Scripts",
-    summary:
-      "Testing compliance modules like Shops & Establishments, CLRA, and Factory Registers required realistic combinations of employee attendance, leave, and wage bands every sprint.",
-    heading1: "Core Lesson Learned",
-    highlight:
-      "Investing half a day in a parameterized Python data generator saved ~70% of recurring manual prep time and uncovered boundary wage bugs missed by static files.",
-    heading2: "Generator Workflow",
-    code: `# Parameterized Python generator outputs clean & boundary records:
-- Standard full-month attendance + overtime combinations
-- Mid-month joiners, unpaid leave deductions & statutory caps
-- Instant export ready for bulk UI upload or Postman API seeding`,
-  },
-  "exp-cross": {
-    badge: "QA Experience · Release QA",
-    title: "Shipping Cross-Platform LMS & Comms Releases Under Agile Cadence",
-    summary:
-      "Validating iDev Journey (Web, Android, iOS), Engagement Surveys, and enterprise bulk Email/WhatsApp campaigns at Jombay meant coordinating multiple integration points per release.",
-    heading1: "Core Lesson Learned",
-    highlight:
-      "Anchor every release on risk-ranked smoke gates covering cross-platform progress sync, export accuracy, notification triggers, and campaign retry queues.",
-    heading2: "Multi-System Release Checklist",
-    code: `[✓] Cross-platform: Android, iOS & multi-browser learner progress sync
-[✓] Integrations: Zoom launches, 360° feedback sync, dynamic PDF certificates
-[✓] Exports & Comms: Bulk score CSV integrity & Email/WhatsApp retry logs`,
-  },
   "tech-python": {
     badge: "Languages & Web",
     title: "Python & Flask Web Development",
@@ -330,6 +248,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollReveal();
   initActiveNav();
   initProjectFilters();
+  initBentoGrids();
   initModal();
   initCustomSelects();
   initCharCounters();
@@ -591,14 +510,68 @@ function initScrollReveal() {
   reveals.forEach((el) => observer.observe(el));
 }
 
+function buildBentoSpans(count) {
+  const spans = [];
+  let remaining = count;
+  while (remaining > 0) {
+    if (remaining === 1) {
+      spans.push(12);
+      remaining -= 1;
+    } else if (remaining === 2) {
+      spans.push(7, 5);
+      remaining -= 2;
+    } else if (remaining === 3) {
+      spans.push(4, 4, 4);
+      remaining -= 3;
+    } else if (remaining === 4) {
+      spans.push(7, 5, 5, 7);
+      remaining -= 4;
+    } else if (remaining === 5) {
+      spans.push(7, 5, 4, 4, 4);
+      remaining -= 5;
+    } else {
+      spans.push(7, 5, 6, 6, 5, 7);
+      remaining -= 6;
+    }
+  }
+  return spans;
+}
+
+function syncBentoGrid(grid) {
+  if (!grid || !grid.classList.contains("bento-dynamic")) return;
+  const children = Array.from(grid.children);
+  const visible = children.filter((el) => !el.classList.contains("hidden"));
+  const spans = buildBentoSpans(visible.length);
+
+  grid.dataset.visibleCount = String(visible.length);
+  children.forEach((el) => {
+    delete el.dataset.bentoSpan;
+    delete el.dataset.bentoPos;
+  });
+
+  visible.forEach((el, idx) => {
+    el.dataset.bentoSpan = String(spans[idx] || 6);
+    el.dataset.bentoPos = String(idx + 1);
+  });
+}
+
+function initBentoGrids() {
+  document.querySelectorAll(".bento-dynamic").forEach(syncBentoGrid);
+}
+
 function applyCardFilter(cards, filter) {
+  const touchedGrids = new Set();
   cards.forEach((card) => {
     const match = filter === "all" || card.dataset.category === filter;
     card.classList.toggle("hidden", !match);
     if (match) {
       card.classList.add("in-view");
     }
+    if (card.parentElement?.classList.contains("bento-dynamic")) {
+      touchedGrids.add(card.parentElement);
+    }
   });
+  touchedGrids.forEach(syncBentoGrid);
 }
 
 function initProjectFilters() {
@@ -623,6 +596,17 @@ function initProjectFilters() {
       btn.addEventListener("click", () => {
         buttons.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
+
+        const targetEl = targetId ? document.getElementById(targetId) : null;
+        if (targetEl && targetEl.dataset.paginated === "true") {
+          targetEl.dispatchEvent(
+            new CustomEvent("filter-change", {
+              detail: { filter: btn.dataset.filter || "all" },
+            })
+          );
+          return;
+        }
+
         applyCardFilter(getCards(), btn.dataset.filter);
       });
     });
@@ -697,6 +681,145 @@ function getSelectValue(selectId, fallback = "") {
 const SUBMIT_ENDPOINT = "/api/submit";
 const COMMUNITY_ENDPOINT = "/api/community";
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const COMMUNITY_POSTS_PER_PAGE = 4;
+
+const DEFAULT_COMMUNITY_POSTS = [
+  {
+    title: "Preventing Cross-Client Leakage in Invoice AI Chatbots",
+    name: "Yash Harne",
+    company: "CIEL HR Services",
+    shareType: "QA Experience",
+    topic: "Bug Hunt",
+    readTime: "3 min read",
+    lesson:
+      "Happy-path prompt tests miss how multi-tenant retrieval pipelines behave under ambiguous entity references. Designing adversarial boundary queries across neighboring entities and verifying totals verbatim against ledger records ensured zero cross-client data exposure.",
+    submittedAt: "Featured",
+  },
+  {
+    title: "Scaling Playwright + TypeScript with AI Without Brittle Suites",
+    name: "Yash Harne",
+    company: "CIEL HR Services",
+    shareType: "QA Experience",
+    topic: "Automation & AI",
+    readTime: "4 min read",
+    lesson:
+      "Automating 500+ test cases across 5 Ezycomp compliance modules and 15 user roles using Claude Code showed that AI productivity depends on clean boundaries: keep locators in Page Objects, cache role auth fixtures, and review business assertions in Git.",
+    submittedAt: "Featured",
+  },
+  {
+    title: "Testing Countdown Timers & Auto-Submit on Real Devices",
+    name: "Yash Harne",
+    company: "Jombay",
+    shareType: "QA Experience",
+    topic: "API & Mobile QA",
+    readTime: "3 min read",
+    lesson:
+      "Desktop browsers rarely expose what happens when a candidate backgrounds a mobile assessment or loses connectivity seconds before timeout. Validating server-authoritative elapsed time and idempotent auto-submit payloads protected candidate submissions.",
+    submittedAt: "Featured",
+  },
+  {
+    title: "Growing from Associate QA to Mentoring & Task Allocation",
+    name: "Yash Harne",
+    company: "Jombay",
+    shareType: "QA Experience",
+    topic: "Leadership & Process",
+    readTime: "3 min read",
+    lesson:
+      "Stepping up to guide a junior QA engineer meant balancing daily test execution with morning defect triage, pairing on tricky reproductions, clear task scoping, leave/payroll coordination, and shared regression checklists.",
+    submittedAt: "Featured",
+  },
+  {
+    title: "Replacing Manual Spreadsheets with Python Test-Data Scripts",
+    name: "Yash Harne",
+    company: "CIEL HR Services",
+    shareType: "QA Experience",
+    topic: "Python & Data",
+    readTime: "3 min read",
+    lesson:
+      "Statutory compliance registers require clean variations across attendance, leave, and wage inputs. Investing in a parameterized Python test-data generator cut manual prep time by ~70% and uncovered boundary wage bugs missed by static files.",
+    submittedAt: "Featured",
+  },
+  {
+    title: "Shipping Cross-Platform LMS & Comms Releases Under Agile Cadence",
+    name: "Yash Harne",
+    company: "Jombay",
+    shareType: "QA Experience",
+    topic: "Leadership & Process",
+    readTime: "4 min read",
+    lesson:
+      "Coordinating sign-offs across Web, Android, iOS learning paths, dynamic certificates, and enterprise bulk Email/WhatsApp delivery retries requires risk-ranked smoke gates covering progress sync, score CSV exports, and retry logs.",
+    submittedAt: "Featured",
+  },
+  {
+    title: "Designing Deterministic API Contract Tests for Multi-Tenant SaaS",
+    name: "Priya Sharma",
+    company: "Sample Community Post",
+    shareType: "Community Blog",
+    topic: "API & Mobile QA",
+    readTime: "5 min read",
+    lesson:
+      "UI end-to-end suites often catch payload drift too late in the sprint. Adding lightweight Postman & JSON schema contract checks on every PR catches breaking field renames, missing pagination metadata, and auth scope leaks before UI tests even run.",
+    submittedAt: "Sample",
+  },
+  {
+    title: "Visual Regression Guardrails for Theme Toggles & Responsive Grids",
+    name: "Rohan Mehta",
+    company: "Sample Community Post",
+    shareType: "Community Blog",
+    topic: "Automation & AI",
+    readTime: "4 min read",
+    lesson:
+      "Dark and light theme switches frequently introduce low-contrast badges or clipped dropdown menus on smaller viewports. Pairing Playwright screenshot assertions with mobile viewport projects catches visual regressions without slowing down CI.",
+    submittedAt: "Sample",
+  },
+  {
+    title: "Catching Timezone Off-by-One Bugs in Monthly Payroll Exports",
+    name: "Ananya Kulkarni",
+    company: "Sample Community Post",
+    shareType: "QA Experience",
+    topic: "Bug Hunt",
+    readTime: "3 min read",
+    lesson:
+      "Testing attendance cutoffs only in local IST hid an end-of-month UTC conversion bug where 11:30 PM punches shifted into the next billing cycle. Seeding boundary timestamps at 23:59 UTC and 00:01 local time caught the mismatch immediately.",
+    submittedAt: "Sample",
+  },
+  {
+    title: "Pair-Testing Complex User Flows Before Writing Automation",
+    name: "Vikram Joshi",
+    company: "Sample Community Post",
+    shareType: "QA Experience",
+    topic: "Leadership & Process",
+    readTime: "3 min read",
+    lesson:
+      "Spending 20 minutes pairing with the feature developer on edge cases before opening an automation file prevents automating around misunderstood requirements and turns flaky acceptance criteria into clear test scenarios.",
+    submittedAt: "Sample",
+  },
+];
+
+const DEFAULT_PLAYBOOKS_BY_TITLE = {
+  "Preventing Cross-Client Leakage in Invoice AI Chatbots": `1. Authenticate as Entity A -> request Entity B invoice IDs & summaries
+2. Probe ambiguous natural-language queries ("show last month's highest client total")
+3. Verify numerical totals match ground-truth ledger entries verbatim
+4. Assert safe refusal when requested records are outside user tenant scope`,
+  "Scaling Playwright + TypeScript with AI Without Brittle Suites": `// Structure enforced before AI-assisted authoring:
+pages/        -> Locators & module actions only (no test assertions)
+fixtures/     -> Pre-authenticated role sessions (15 compliance roles)
+tests/        -> Business assertions & edge-case coverage per module`,
+  "Testing Countdown Timers & Auto-Submit on Real Devices": `[✓] Background app for 90s on Android/iOS -> foreground & verify remaining time
+[✓] Drop network 10s before 00:00 -> reconnect & verify auto-submit idempotency
+[✓] Verify webcam/mic permission denial recovery in video interviews`,
+  "Growing from Associate QA to Mentoring & Task Allocation": `1. Morning triage: prioritize high-risk regression flows & blocker bugs
+2. Task allocation: balance exploratory & scripted coverage across engineers
+3. Peer review: audit bug reports for clear repro steps & environment logs
+4. People ops: coordinate leave/payroll schedules smoothly with sprint goals`,
+  "Replacing Manual Spreadsheets with Python Test-Data Scripts": `# Parameterized Python generator outputs clean & boundary records:
+- Standard full-month attendance + overtime combinations
+- Mid-month joiners, unpaid leave deductions & statutory caps
+- Instant export ready for bulk UI upload or Postman API seeding`,
+  "Shipping Cross-Platform LMS & Comms Releases Under Agile Cadence": `[✓] Cross-platform: Android, iOS & multi-browser learner progress sync
+[✓] Integrations: Zoom launches, 360° feedback sync, dynamic PDF certificates
+[✓] Exports & Comms: Bulk score CSV integrity & Email/WhatsApp retry logs`,
+};
 
 function getAuthorInitials(name) {
   const parts = String(name || "")
@@ -742,21 +865,20 @@ function createCommunityPostCard(post, modalKey) {
 
   const badge = document.createElement("span");
   badge.className = `badge ${badgeClassForTopic(post.topic)}`;
-  badge.textContent = `${post.shareType} · ${post.topic}`;
+  badge.textContent = post.topic ? `${post.shareType} · ${post.topic}` : post.shareType;
 
   const readEl = document.createElement("span");
   readEl.className = "blog-read";
-  readEl.textContent = post.submittedAt
-    ? `${post.readTime} · ${post.submittedAt}`
-    : post.readTime;
+  const metaBits = [post.readTime, post.submittedAt].filter(Boolean);
+  readEl.textContent = metaBits.join(" · ");
 
   meta.append(badge, readEl);
 
   const titleEl = document.createElement("h3");
-  titleEl.textContent = post.title;
+  titleEl.textContent = post.title || "Community QA Entry";
 
   const summaryEl = document.createElement("p");
-  summaryEl.textContent = truncatePreview(post.lesson);
+  summaryEl.textContent = truncatePreview(post.lesson || "Shared QA community entry.");
 
   const authorWrap = document.createElement("div");
   authorWrap.className = "blog-author";
@@ -771,7 +893,7 @@ function createCommunityPostCard(post, modalKey) {
 
   const nameEl = document.createElement("span");
   nameEl.className = "author-name";
-  nameEl.textContent = post.name;
+  nameEl.textContent = post.name || "Anonymous";
 
   const companyEl = document.createElement("span");
   companyEl.className = "author-company";
@@ -791,10 +913,155 @@ function createCommunityPostCard(post, modalKey) {
   return card;
 }
 
+function registerCommunityModalItem(post, modalKey) {
+  const authorName = post.name || "Anonymous";
+  const authorLine = post.company ? `${authorName} · ${post.company}` : authorName;
+  const highlightBits = [authorLine, post.readTime].filter(Boolean);
+  const playbook = DEFAULT_PLAYBOOKS_BY_TITLE[post.title];
+
+  MODAL_ITEMS[modalKey] = {
+    badge: post.topic ? `${post.shareType} · ${post.topic}` : post.shareType,
+    title: post.title || "Community QA Entry",
+    summary: post.lesson || "No summary provided.",
+    heading1: "Contributed By",
+    highlight: highlightBits.join(" · "),
+    heading2: playbook ? "Practical Playbook" : "Submission Details",
+    code:
+      playbook ||
+      [
+        `Share As  : ${post.shareType || "QA Experience"}`,
+        `Topic     : ${post.topic || "General QA"}`,
+        `Read Time : ${post.readTime || "Not specified"}`,
+        `Published : ${post.submittedAt || "Community Wall"}`,
+      ].join("\n"),
+  };
+}
+
+function buildPaginationButton(label, targetPage, { active = false, disabled = false, ariaLabel = "" } = {}) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = `page-btn${active ? " active" : ""}`;
+  btn.textContent = label;
+  btn.disabled = disabled;
+  if (active) btn.setAttribute("aria-current", "page");
+  if (ariaLabel) btn.setAttribute("aria-label", ariaLabel);
+  btn.dataset.page = String(targetPage);
+  return btn;
+}
+
 async function initCommunityPosts() {
   const grid = document.getElementById("communityPostsGrid");
   const statusEl = document.getElementById("communityPostsStatus");
+  const paginationEl = document.getElementById("communityPagination");
+  const sectionEl = document.getElementById("community-posts");
   if (!grid || !statusEl) return;
+
+  grid.dataset.paginated = "true";
+
+  let allPosts = [];
+  let currentFilter = "all";
+  let currentPage = 1;
+  let fallbackNotice = "";
+
+  const renderPage = ({ scrollIntoView = false } = {}) => {
+    const filtered = allPosts.filter(
+      (post) =>
+        currentFilter === "all" ||
+        classifyCommunityCategory(post.shareType) === currentFilter
+    );
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / COMMUNITY_POSTS_PER_PAGE));
+    currentPage = Math.min(Math.max(1, currentPage), totalPages);
+
+    const startIdx = (currentPage - 1) * COMMUNITY_POSTS_PER_PAGE;
+    const pagePosts = filtered.slice(startIdx, startIdx + COMMUNITY_POSTS_PER_PAGE);
+
+    grid.replaceChildren();
+
+    if (filtered.length === 0) {
+      statusEl.hidden = false;
+      statusEl.textContent =
+        allPosts.length === 0
+          ? "No published community posts yet. Once entries are marked Published in Google Sheets, they will appear here!"
+          : "No posts found in this category yet.";
+      if (paginationEl) {
+        paginationEl.hidden = true;
+        paginationEl.replaceChildren();
+      }
+      return;
+    }
+
+    const fragment = document.createDocumentFragment();
+    pagePosts.forEach((post, offset) => {
+      const modalKey = `community-live-${startIdx + offset}`;
+      registerCommunityModalItem(post, modalKey);
+      fragment.appendChild(createCommunityPostCard(post, modalKey));
+    });
+    grid.appendChild(fragment);
+    syncBentoGrid(grid);
+
+    if (fallbackNotice) {
+      statusEl.hidden = false;
+      statusEl.textContent = fallbackNotice;
+    } else {
+      statusEl.hidden = true;
+      statusEl.textContent = "";
+    }
+
+    if (paginationEl) {
+      paginationEl.replaceChildren();
+      if (totalPages <= 1) {
+        paginationEl.hidden = true;
+      } else {
+        paginationEl.hidden = false;
+        paginationEl.appendChild(
+          buildPaginationButton("← Prev", currentPage - 1, {
+            disabled: currentPage === 1,
+            ariaLabel: "Previous page",
+          })
+        );
+
+        for (let p = 1; p <= totalPages; p++) {
+          paginationEl.appendChild(
+            buildPaginationButton(String(p), p, {
+              active: p === currentPage,
+              ariaLabel: `Page ${p}`,
+            })
+          );
+        }
+
+        paginationEl.appendChild(
+          buildPaginationButton("Next →", currentPage + 1, {
+            disabled: currentPage === totalPages,
+            ariaLabel: "Next page",
+          })
+        );
+      }
+    }
+
+    if (scrollIntoView && sectionEl) {
+      const rect = sectionEl.getBoundingClientRect();
+      if (rect.top < 0) {
+        const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+        sectionEl.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      }
+    }
+  };
+
+  grid.addEventListener("filter-change", (e) => {
+    currentFilter = e.detail?.filter || "all";
+    currentPage = 1;
+    renderPage();
+  });
+
+  paginationEl?.addEventListener("click", (e) => {
+    const btn = e.target.closest?.(".page-btn");
+    if (!btn || btn.disabled) return;
+    const nextPage = Number(btn.dataset.page);
+    if (!Number.isFinite(nextPage) || nextPage === currentPage) return;
+    currentPage = nextPage;
+    renderPage({ scrollIntoView: true });
+  });
 
   try {
     const response = await fetch(COMMUNITY_ENDPOINT, {
@@ -814,56 +1081,21 @@ async function initCommunityPosts() {
       throw new Error(data?.error || "Could not load community posts.");
     }
 
-    const posts = data.posts;
-    grid.replaceChildren();
-
-    if (posts.length === 0) {
-      statusEl.hidden = false;
-      statusEl.textContent =
-        "No live community posts yet. Once submitted entries are approved as Live, they will appear here!";
-      return;
-    }
-
-    const fragment = document.createDocumentFragment();
-    posts.forEach((post, idx) => {
-      const modalKey = `community-live-${idx}`;
-      const authorLine = post.company ? `${post.name} · ${post.company}` : post.name;
-
-      MODAL_ITEMS[modalKey] = {
-        badge: `${post.shareType} · ${post.topic}`,
-        title: post.title,
-        summary: post.lesson,
-        heading1: "Contributed By",
-        highlight: `${authorLine} · ${post.readTime}`,
-        heading2: "Submission Metadata",
-        code: [
-          `Share As  : ${post.shareType}`,
-          `Topic     : ${post.topic}`,
-          `Read Time : ${post.readTime}`,
-          `Published : ${post.submittedAt || "Community Wall"}`,
-        ].join("\n"),
-      };
-
-      fragment.appendChild(createCommunityPostCard(post, modalKey));
-    });
-
-    grid.appendChild(fragment);
-    statusEl.hidden = true;
-    statusEl.textContent = "";
-
-    const activeFilterBtn = document.querySelector(
-      '[data-filter-target="communityPostsGrid"] .filter-btn.active'
-    );
-    const activeFilter = activeFilterBtn?.dataset.filter || "all";
-    applyCardFilter(grid.querySelectorAll("[data-category]"), activeFilter);
+    allPosts = data.posts;
+    fallbackNotice = "";
   } catch {
-    grid.replaceChildren();
-    statusEl.hidden = false;
-    statusEl.textContent =
+    allPosts = DEFAULT_COMMUNITY_POSTS;
+    fallbackNotice =
       window.location.protocol === "file:"
-        ? "Community posts load when hosted on Cloudflare Pages or wrangler pages dev."
-        : "Approved community posts will appear here once Google Sheets is connected.";
+        ? "Showing featured default posts (host on Cloudflare Pages or wrangler pages dev to sync live Google Sheets)."
+        : "Showing featured default posts (connect Google Sheets to manage Live / Archive posts directly from your sheet).";
   }
+
+  const activeFilterBtn = document.querySelector(
+    '[data-filter-target="communityPostsGrid"] .filter-btn.active'
+  );
+  currentFilter = activeFilterBtn?.dataset.filter || "all";
+  renderPage();
 }
 
 function setFormFeedback(feedbackEl, message, tone = "info") {
@@ -1058,10 +1290,28 @@ function initCustomSelects() {
 
     trigger.append(valueSpan, chevron);
 
-    const menu = document.createElement("ul");
+    const menu = document.createElement("div");
     menu.className = "select-menu";
-    menu.setAttribute("role", "listbox");
     menu.hidden = true;
+
+    const searchWrap = document.createElement("div");
+    searchWrap.className = "select-search-wrap";
+
+    const searchInput = document.createElement("input");
+    searchInput.type = "search";
+    searchInput.className = "select-search-input";
+    searchInput.placeholder = "Search options...";
+    searchInput.autocomplete = "off";
+    searchInput.setAttribute("aria-label", "Search dropdown options");
+    searchWrap.appendChild(searchInput);
+
+    const optionsList = document.createElement("ul");
+    optionsList.className = "select-options-list";
+    optionsList.setAttribute("role", "listbox");
+
+    const emptyNotice = document.createElement("li");
+    emptyNotice.className = "select-empty";
+    emptyNotice.hidden = true;
 
     const hasCustomOption = Array.from(select.options).some((opt) => opt.value === "__custom__");
     let customInput = null;
@@ -1075,10 +1325,30 @@ function initCustomSelects() {
       customInput.setAttribute("aria-label", select.dataset.customPlaceholder || "Custom value");
     }
 
+    let focusedIdx = -1;
+    let valueBeforeAutoCustom = select.value;
+    let autoSwitchedCustom = false;
+
+    const getVisibleOptions = () =>
+      Array.from(optionsList.querySelectorAll(".select-option")).filter((li) => !li.hidden);
+
+    const setFocusedOption = (nextIdx) => {
+      const visible = getVisibleOptions();
+      visible.forEach((li) => li.classList.remove("focused"));
+      if (visible.length === 0 || nextIdx < 0) {
+        focusedIdx = -1;
+        return;
+      }
+      focusedIdx = nextIdx % visible.length;
+      if (focusedIdx < 0) focusedIdx += visible.length;
+      visible[focusedIdx].classList.add("focused");
+      visible[focusedIdx].scrollIntoView?.({ block: "nearest" });
+    };
+
     const syncUI = () => {
       const selectedOpt = select.options[select.selectedIndex] || select.options[0];
       valueSpan.textContent = selectedOpt ? selectedOpt.textContent : "";
-      menu.querySelectorAll(".select-option").forEach((li) => {
+      optionsList.querySelectorAll(".select-option").forEach((li) => {
         const isSelected = li.dataset.value === select.value;
         li.classList.toggle("selected", isSelected);
         li.setAttribute("aria-selected", String(isSelected));
@@ -1086,9 +1356,82 @@ function initCustomSelects() {
       if (customInput) {
         const isCustom = select.value === "__custom__";
         customInput.hidden = !isCustom;
-        customInput.required = isCustom;
+        if (select.form?.id !== "communityForm") {
+          customInput.required = isCustom;
+        }
         if (!isCustom) customInput.value = "";
         customInput.dispatchEvent(new Event("sync-counter"));
+      }
+    };
+
+    const filterOptions = ({ autoFallbackToCustom = false } = {}) => {
+      const rawQuery = searchInput.value.trim();
+      const query = rawQuery.toLowerCase();
+      let visibleRegularCount = 0;
+
+      optionsList.querySelectorAll(".select-option").forEach((li) => {
+        if (li.dataset.value === "__custom__") {
+          li.hidden = false;
+          return;
+        }
+        const matches = !query || li.textContent.toLowerCase().includes(query);
+        li.hidden = !matches;
+        if (matches) visibleRegularCount += 1;
+      });
+
+      if (query && visibleRegularCount === 0) {
+        emptyNotice.hidden = false;
+        if (hasCustomOption) {
+          emptyNotice.textContent = `No matching option — "Type your own" selected.`;
+          if (autoFallbackToCustom) {
+            if (select.value !== "__custom__") {
+              valueBeforeAutoCustom = select.value;
+              autoSwitchedCustom = true;
+              select.value = "__custom__";
+              select.dispatchEvent(new Event("change", { bubbles: true }));
+              syncUI();
+            }
+            if (customInput) {
+              const maxLen = Number(customInput.maxLength || 60);
+              customInput.value = maxLen > 0 ? rawQuery.slice(0, maxLen) : rawQuery;
+              customInput.dispatchEvent(new Event("sync-counter"));
+            }
+          }
+        } else {
+          emptyNotice.textContent = "No matching options found.";
+        }
+      } else {
+        emptyNotice.hidden = true;
+        emptyNotice.textContent = "";
+        if (autoFallbackToCustom && autoSwitchedCustom && visibleRegularCount > 0) {
+          autoSwitchedCustom = false;
+          select.value = valueBeforeAutoCustom;
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+          syncUI();
+        }
+      }
+
+      setFocusedOption(getVisibleOptions().length > 0 ? 0 : -1);
+    };
+
+    const selectOptionElement = (li) => {
+      if (!li) return;
+      autoSwitchedCustom = false;
+      const val = li.dataset.value;
+      select.value = val;
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+      syncUI();
+      closeAll();
+      if (val === "__custom__" && customInput) {
+        if (!customInput.value && searchInput.value.trim()) {
+          const maxLen = Number(customInput.maxLength || 60);
+          const queryText = searchInput.value.trim();
+          customInput.value = maxLen > 0 ? queryText.slice(0, maxLen) : queryText;
+          customInput.dispatchEvent(new Event("sync-counter"));
+        }
+        customInput.focus();
+      } else {
+        trigger.focus();
       }
     };
 
@@ -1098,19 +1441,12 @@ function initCustomSelects() {
       li.setAttribute("role", "option");
       li.dataset.value = opt.value;
       li.textContent = opt.textContent;
-      li.addEventListener("click", () => {
-        select.value = opt.value;
-        select.dispatchEvent(new Event("change", { bubbles: true }));
-        syncUI();
-        closeAll();
-        if (opt.value === "__custom__" && customInput) {
-          customInput.focus();
-        } else {
-          trigger.focus();
-        }
-      });
-      menu.appendChild(li);
+      li.addEventListener("click", () => selectOptionElement(li));
+      optionsList.appendChild(li);
     });
+
+    optionsList.appendChild(emptyNotice);
+    menu.append(searchWrap, optionsList);
 
     select.classList.add("native-select-hidden");
     select.tabIndex = -1;
@@ -1126,6 +1462,41 @@ function initCustomSelects() {
       wrapper.classList.toggle("open", willOpen);
       trigger.setAttribute("aria-expanded", String(willOpen));
       menu.hidden = !willOpen;
+      if (willOpen) {
+        autoSwitchedCustom = false;
+        valueBeforeAutoCustom = select.value;
+        searchInput.value = "";
+        filterOptions({ autoFallbackToCustom: false });
+        requestAnimationFrame(() => searchInput.focus());
+      }
+    });
+
+    searchInput.addEventListener("input", () => {
+      filterOptions({ autoFallbackToCustom: true });
+    });
+
+    searchInput.addEventListener("keydown", (e) => {
+      const visible = getVisibleOptions();
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setFocusedOption(focusedIdx + 1);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setFocusedOption(focusedIdx - 1);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        const targetLi = visible[focusedIdx >= 0 ? focusedIdx : 0];
+        if (targetLi) {
+          selectOptionElement(targetLi);
+        } else if (hasCustomOption && select.value === "__custom__" && customInput) {
+          closeAll();
+          customInput.focus();
+        }
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        closeAll();
+        trigger.focus();
+      }
     });
 
     trigger.addEventListener("keydown", (e) => {
@@ -1144,8 +1515,12 @@ function initCustomSelects() {
 
     select.addEventListener("change", syncUI);
     select.form?.addEventListener("reset", () => {
+      searchInput.value = "";
       if (customInput) customInput.value = "";
-      setTimeout(syncUI, 0);
+      setTimeout(() => {
+        filterOptions({ autoFallbackToCustom: false });
+        syncUI();
+      }, 0);
     });
   });
 
@@ -1165,14 +1540,15 @@ function initCharCounters() {
   if (fields.length === 0) return;
 
   fields.forEach((inputEl) => {
-    const max = Number(inputEl.getAttribute("maxlength"));
-    if (!Number.isFinite(max) || max <= 0) return;
+    const initialMax = Number(inputEl.getAttribute("maxlength"));
+    if (!Number.isFinite(initialMax) || initialMax <= 0) return;
 
     const counter = document.createElement("span");
     counter.className = "char-count";
     counter.setAttribute("aria-live", "polite");
 
     const update = () => {
+      const max = Number(inputEl.getAttribute("maxlength")) || initialMax;
       const len = inputEl.value.length;
       counter.textContent = `${len} / ${max}`;
       counter.hidden = inputEl.hidden;
@@ -1193,37 +1569,71 @@ function initCommunityForm() {
   const feedback = document.getElementById("communityFeedback");
   if (!form) return;
 
+  const typeSelect = document.getElementById("contribType");
+  const lessonEl = document.getElementById("contribLesson");
+
+  const getSummaryLimit = () => {
+    const isBlog = typeSelect?.value === "Community Blog";
+    const expLimit = Number(lessonEl?.dataset.limitExperience || 600);
+    const blogLimit = Number(lessonEl?.dataset.limitBlog || 2000);
+    return isBlog ? blogLimit : expLimit;
+  };
+
+  const syncSummaryLimit = () => {
+    if (!lessonEl) return;
+    const nextLimit = getSummaryLimit();
+    const isBlog = typeSelect?.value === "Community Blog";
+    lessonEl.setAttribute("maxlength", String(nextLimit));
+    lessonEl.placeholder = isBlog
+      ? "Write or summarize your community blog and engineering takeaways (up to 2,000 characters)..."
+      : "Summarize the QA challenge, bug hunt, or practical experience takeaway (up to 600 characters)...";
+    lessonEl.dispatchEvent(new Event("sync-counter"));
+  };
+
+  typeSelect?.addEventListener("change", syncSummaryLimit);
+  form.addEventListener("reset", () => setTimeout(syncSummaryLimit, 0));
+  syncSummaryLimit();
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const title = document.getElementById("contribTitle")?.value.trim() || "";
     const name = document.getElementById("contribName")?.value.trim() || "";
     const company = document.getElementById("contribCompany")?.value.trim() || "";
-    const shareType = validateCustomSelectField("contribType", "share type", feedback);
-    if (shareType === null) return;
-    const readTime = validateCustomSelectField("contribReadTime", "read time", feedback);
-    if (readTime === null) return;
-    const topic = validateCustomSelectField("contribTopic", "topic category", feedback);
-    if (topic === null) return;
-    const lesson = document.getElementById("contribLesson")?.value.trim() || "";
-    const agreeEl = document.getElementById("contribAgree");
+    const email = document.getElementById("contribEmail")?.value.trim() || "";
+    const shareType = typeSelect?.value.trim() || "QA Experience";
+    const readTime = getSelectValue("contribReadTime");
+    const topic = getSelectValue("contribTopic");
+    const lesson = lessonEl?.value.trim() || "";
+    const agree = Boolean(document.getElementById("contribAgree")?.checked);
     const website = document.getElementById("contribWebsite")?.value.trim() || "";
 
-    if (!title || !name || !lesson || !shareType || !topic || !readTime) {
+    if (!title && !name && !company && !lesson) {
       setFormFeedback(
         feedback,
-        "Please fill out title, name, dropdown fields (including custom text if selected), and summary.",
+        "Please enter at least a title, name, or summary before submitting.",
         "error"
       );
       return;
     }
 
-    if (!agreeEl?.checked) {
+    if (email && !EMAIL_REGEX.test(email)) {
       setFormFeedback(
         feedback,
-        "Please check the consent box confirming you agree to share your information.",
+        "Please enter a valid email address or leave the email field blank.",
         "error"
       );
-      agreeEl?.focus();
+      document.getElementById("contribEmail")?.focus();
+      return;
+    }
+
+    const summaryLimit = getSummaryLimit();
+    if (lesson.length > summaryLimit) {
+      setFormFeedback(
+        feedback,
+        `Summary must be ${summaryLimit} characters or fewer for ${shareType}.`,
+        "error"
+      );
+      lessonEl?.focus();
       return;
     }
 
@@ -1238,14 +1648,15 @@ function initCommunityForm() {
         title,
         name,
         company,
+        email,
         shareType,
         readTime,
         topic,
         lesson,
-        agree: true,
+        agree,
         website,
       },
-      successMsg: "✓ Submitted! Your QA experience/blog has been saved for review.",
+      successMsg: "✓ Submitted! Your entry has been saved for review.",
       toastMsg: "QA Community submission saved!",
     });
   });

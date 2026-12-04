@@ -13,6 +13,12 @@ import {
 const MAX_BODY_BYTES = 16384;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+const ALLOWED_SHARE_TYPES = new Set(["QA Experience", "Community Blog"]);
+const COMMUNITY_LESSON_LIMITS = {
+  "QA Experience": 600,
+  "Community Blog": 2000,
+};
+
 const LIMITS = {
   name: 80,
   email: 120,
@@ -23,7 +29,6 @@ const LIMITS = {
   shareType: 40,
   readTime: 25,
   communityTopic: 50,
-  lesson: 600,
 };
 
 function readTextField(value, label, { required = false, maxLength = 200 } = {}) {
@@ -82,13 +87,13 @@ function validateContactPayload(payload) {
 
 function validateCommunityPayload(payload) {
   const title = readTextField(payload.title, "Title / Headline", {
-    required: true,
+    required: false,
     maxLength: LIMITS.title,
   });
   if (title.error) return { error: title.error };
 
   const name = readTextField(payload.name, "Author Name", {
-    required: true,
+    required: false,
     maxLength: LIMITS.name,
   });
   if (name.error) return { error: name.error };
@@ -99,32 +104,51 @@ function validateCommunityPayload(payload) {
   });
   if (company.error) return { error: company.error };
 
+  const email = readTextField(payload.email, "Email Address", {
+    required: false,
+    maxLength: LIMITS.email,
+  });
+  if (email.error) return { error: email.error };
+  if (email.value && !EMAIL_REGEX.test(email.value)) {
+    return { error: "Please enter a valid email address." };
+  }
+
   const shareType = readTextField(payload.shareType, "Share As", {
-    required: true,
+    required: false,
     maxLength: LIMITS.shareType,
   });
   if (shareType.error) return { error: shareType.error };
 
+  const normalizedShareType = shareType.value || "QA Experience";
+  if (!ALLOWED_SHARE_TYPES.has(normalizedShareType)) {
+    return { error: "Share As must be either QA Experience or Community Blog." };
+  }
+
   const readTime = readTextField(payload.readTime, "Read Time", {
-    required: true,
+    required: false,
     maxLength: LIMITS.readTime,
   });
   if (readTime.error) return { error: readTime.error };
 
   const topic = readTextField(payload.topic, "Topic Category", {
-    required: true,
+    required: false,
     maxLength: LIMITS.communityTopic,
   });
   if (topic.error) return { error: topic.error };
 
+  const lessonMax = COMMUNITY_LESSON_LIMITS[normalizedShareType] || 600;
   const lesson = readTextField(payload.lesson, "Summary & Key Takeaway", {
-    required: true,
-    maxLength: LIMITS.lesson,
+    required: false,
+    maxLength: lessonMax,
   });
   if (lesson.error) return { error: lesson.error };
 
-  if (payload.agree !== true) {
-    return { error: "Public sharing consent is required." };
+  if (!title.value && !name.value && !company.value && !lesson.value) {
+    return { error: "Please enter at least a title, name, or summary before submitting." };
+  }
+
+  if (payload.agree !== undefined && typeof payload.agree !== "boolean") {
+    return { error: "Consent flag must be true or false." };
   }
 
   return {
@@ -133,11 +157,12 @@ function validateCommunityPayload(payload) {
       title: title.value,
       name: name.value,
       company: company.value,
-      shareType: shareType.value,
+      email: email.value,
+      shareType: normalizedShareType,
       readTime: readTime.value,
       topic: topic.value,
       lesson: lesson.value,
-      agree: true,
+      agree: payload.agree === true,
     },
   };
 }

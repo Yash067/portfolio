@@ -13,6 +13,7 @@
 </head>
 <body>
   <!-- Ambient Animated Background -->
+  <div class="bg-photo-backdrop" aria-hidden="true"></div>
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
   <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
@@ -71,7 +72,7 @@
     <!-- Explorations Hero -->
     <section class="hero-band">
       <div class="hero container">
-      <div class="hero-content reveal">
+      <div class="hero-content bento-tile bento-hero-main bento-hero-full reveal">
         <div class="status-pill">
           <span class="pulse-dot" aria-hidden="true"></span>
           <span>Beyond QA · Hands-On Dev Tools &amp; Tech Stack</span>
@@ -94,11 +95,16 @@
           </a>
           <a href="index.html" class="btn btn-secondary">← Portfolio Home</a>
         </div>
+
+        <div class="hero-submeta">
+          <span><strong>6</strong> Hands-On Areas</span>
+          <span><strong>Stack:</strong> Python · Java · TypeScript · SQL · GCP</span>
+        </div>
       </div>
 
       <!-- Right Side Summary Card -->
       <div class="hero-terminal reveal" data-delay="120">
-        <div class="glass-card community-panel">
+        <div class="glass-card bento-featured community-panel">
           <span class="eyebrow">Why Dev Hands-On Helps QA</span>
           <h3>Engineering Fluency Across the Stack</h3>
           <ul class="community-list">
@@ -140,7 +146,7 @@
         <button class="filter-btn" type="button" data-filter="devtools">AI, ML &amp; Dev Tools</button>
       </div>
 
-      <div class="explorations-grid" id="explorationsGrid">
+      <div class="explorations-grid bento-dynamic" id="explorationsGrid">
         <!-- Card 1 -->
         <article class="exploration-card glass-card reveal" data-category="lang">
           <div class="project-top">

@@ -13,6 +13,7 @@
 </head>
 <body>
   <!-- Ambient Animated Background -->
+  <div class="bg-photo-backdrop" aria-hidden="true"></div>
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
   <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
@@ -71,7 +72,7 @@
     <!-- Community Hero -->
     <section class="hero-band">
       <div class="hero container">
-      <div class="hero-content reveal">
+      <div class="hero-content bento-tile bento-hero-main bento-hero-full reveal">
         <div class="status-pill">
           <span class="pulse-dot" aria-hidden="true"></span>
           <span>QA Community · Shared Experiences &amp; Community Blogs</span>
@@ -88,18 +89,23 @@
         </p>
 
         <div class="hero-cta">
-          <a href="#experiences" class="btn btn-primary">
-            Explore QA Experiences
+          <a href="#community-posts" class="btn btn-primary">
+            Explore Community Wall
             <span aria-hidden="true">→</span>
           </a>
           <a href="#community-share" class="btn btn-secondary">Share Experience or Blog</a>
           <a href="index.html" class="btn btn-secondary">← Portfolio Home</a>
         </div>
+
+        <div class="hero-submeta">
+          <span><strong>Wall:</strong> QA Experiences &amp; Community Blogs</span>
+          <span><strong>Moderation:</strong> Pending review → Published</span>
+        </div>
       </div>
 
       <!-- Community Pillars Panel -->
       <div class="hero-terminal reveal" data-delay="120">
-        <div class="glass-card community-panel">
+        <div class="glass-card bento-featured community-panel">
           <span class="eyebrow">Community Focus Areas</span>
           <h3>What We Discuss &amp; Exchange</h3>
           <ul class="community-list">
@@ -125,178 +131,14 @@
       </div>
     </section>
 
-    <!-- QA Experiences Section -->
-    <section id="experiences" class="section section-alt">
-      <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">From the QA Trenches</span>
-        <h2>QA Experiences &amp; Lessons Learned</h2>
-        <p>Filter real-world QA stories by discipline and inspect the context, root cause, and reusable takeaway.</p>
-      </div>
-
-      <div class="filter-bar reveal" data-filter-target="experiencesGrid" role="tablist" aria-label="Filter QA experiences">
-        <button class="filter-btn active" type="button" data-filter="all">All Experiences</button>
-        <button class="filter-btn" type="button" data-filter="bugs">Bug Hunts</button>
-        <button class="filter-btn" type="button" data-filter="automation">Automation &amp; AI</button>
-        <button class="filter-btn" type="button" data-filter="leadership">Leadership &amp; QA Ops</button>
-      </div>
-
-      <div class="experiences-grid" id="experiencesGrid">
-        <!-- Experience 1 -->
-        <article class="experience-card glass-card reveal" data-category="bugs">
-          <div class="project-top">
-            <span class="badge badge-blue">Bug Hunt · AI QA</span>
-            <span class="project-metric">BD Buddy · Multi-Entity</span>
-          </div>
-          <h3>Preventing Cross-Client Leakage in Invoice AI Chatbots</h3>
-          <p>
-            Happy-path prompt tests miss how multi-tenant retrieval pipelines behave under ambiguous entity
-            references. Designing adversarial boundary queries ensured zero cross-client data exposure.
-          </p>
-          <div class="tag-row">
-            <span>Tenant Isolation</span>
-            <span>AI Validation</span>
-            <span>Edge Cases</span>
-          </div>
-          <div class="project-actions">
-            <button class="btn-link open-modal-btn" type="button" data-key="exp-tenant">
-              Read Full Experience →
-            </button>
-            <span class="project-scope">Compliance &amp; AI</span>
-          </div>
-        </article>
-
-        <!-- Experience 2 -->
-        <article class="experience-card glass-card reveal" data-category="automation" data-delay="80">
-          <div class="project-top">
-            <span class="badge badge-cyan">Automation · POM</span>
-            <span class="project-metric">500+ Tests · 15 Roles</span>
-          </div>
-          <h3>Scaling Playwright + TypeScript with AI Without Brittle Suites</h3>
-          <p>
-            Generating scripts quickly with Claude Code only stays sustainable when Page Objects, role-based
-            auth fixtures, and business assertions stay cleanly separated from test data.
-          </p>
-          <div class="tag-row">
-            <span>Playwright</span>
-            <span>TypeScript</span>
-            <span>Claude Code</span>
-          </div>
-          <div class="project-actions">
-            <button class="btn-link open-modal-btn" type="button" data-key="exp-pom">
-              Read Full Experience →
-            </button>
-            <span class="project-scope">Ezycomp SaaS</span>
-          </div>
-        </article>
-
-        <!-- Experience 3 -->
-        <article class="experience-card glass-card reveal" data-category="bugs">
-          <div class="project-top">
-            <span class="badge badge-amber">Bug Hunt · Mobile</span>
-            <span class="project-metric">Video &amp; Psychometric</span>
-          </div>
-          <h3>Testing Countdown Timers &amp; Auto-Submit on Real Devices</h3>
-          <p>
-            Desktop browsers rarely expose what happens when a candidate backgrounds a mobile assessment or loses
-            connectivity seconds before timeout. Testing device transitions saved candidate submissions.
-          </p>
-          <div class="tag-row">
-            <span>Android &amp; iOS</span>
-            <span>Timer Sync</span>
-            <span>Proctoring</span>
-          </div>
-          <div class="project-actions">
-            <button class="btn-link open-modal-btn" type="button" data-key="exp-timers">
-              Read Full Experience →
-            </button>
-            <span class="project-scope">Assessment Platform</span>
-          </div>
-        </article>
-
-        <!-- Experience 4 -->
-        <article class="experience-card glass-card reveal" data-category="leadership" data-delay="80">
-          <div class="project-top">
-            <span class="badge badge-indigo">QA Leadership</span>
-            <span class="project-metric">QA Test-Lead Mentoring</span>
-          </div>
-          <h3>Growing from Associate QA to Mentoring &amp; Task Allocation</h3>
-          <p>
-            Stepping up to guide a junior QA engineer meant balancing daily test execution with mentoring, defect
-            triage reviews, leave/payroll coordination, and shared sprint ownership.
-          </p>
-          <div class="tag-row">
-            <span>Mentoring</span>
-            <span>Task Allocation</span>
-            <span>STLC Ownership</span>
-          </div>
-          <div class="project-actions">
-            <button class="btn-link open-modal-btn" type="button" data-key="exp-lead">
-              Read Full Experience →
-            </button>
-            <span class="project-scope">Jombay</span>
-          </div>
-        </article>
-
-        <!-- Experience 5 -->
-        <article class="experience-card glass-card reveal" data-category="automation">
-          <div class="project-top">
-            <span class="badge badge-blue">Test Data · Python</span>
-            <span class="project-metric">~70% Faster Prep</span>
-          </div>
-          <h3>Replacing Manual Spreadsheets with Python Test-Data Scripts</h3>
-          <p>
-            Statutory compliance registers require clean variations across attendance, leave, and wage inputs.
-            Scripting realistic randomized datasets in Python unlocked repeatable edge-case validation.
-          </p>
-          <div class="tag-row">
-            <span>Python</span>
-            <span>Data Generation</span>
-            <span>HRMS Sync</span>
-          </div>
-          <div class="project-actions">
-            <button class="btn-link open-modal-btn" type="button" data-key="exp-testdata">
-              Read Full Experience →
-            </button>
-            <span class="project-scope">Ezycomp SaaS</span>
-          </div>
-        </article>
-
-        <!-- Experience 6 -->
-        <article class="experience-card glass-card reveal" data-category="leadership" data-delay="80">
-          <div class="project-top">
-            <span class="badge badge-cyan">Release QA · Scale</span>
-            <span class="project-metric">50+ Production Releases</span>
-          </div>
-          <h3>Shipping Cross-Platform LMS &amp; Comms Releases Under Agile Cadence</h3>
-          <p>
-            Coordinating sign-offs across Web, Android, iOS learning paths, dynamic certificates, and enterprise
-            bulk Email/WhatsApp delivery retries requires clear smoke gates and prioritized regression risk matrices.
-          </p>
-          <div class="tag-row">
-            <span>Release Gates</span>
-            <span>Cross-Platform</span>
-            <span>Agile / Scrum</span>
-          </div>
-          <div class="project-actions">
-            <button class="btn-link open-modal-btn" type="button" data-key="exp-cross">
-              Read Full Experience →
-            </button>
-            <span class="project-scope">Jombay</span>
-          </div>
-        </article>
-      </div>
-      </div>
-    </section>
-
-    <!-- Live Community Shared Blogs & Experiences -->
-    <section id="community-posts" class="section">
+    <!-- Unified Community Shared Blogs & Experiences -->
+    <section id="community-posts" class="section section-alt">
       <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">Community Wall</span>
         <h2>Shared Community Blogs &amp; Experiences</h2>
         <p>
-          Approved QA stories and community blogs shared by fellow engineers. Want to contribute?
+          Real-world QA stories, bug hunts, and community blogs shared by engineers. Want to contribute?
           <a class="footer-link" href="#community-share">Submit your entry below →</a>
         </p>
       </div>
@@ -308,25 +150,26 @@
       </div>
 
       <p class="community-status-note" id="communityPostsStatus" role="status">Loading community posts...</p>
-      <div class="blogs-grid" id="communityPostsGrid"></div>
+      <div class="blogs-grid bento-dynamic" id="communityPostsGrid"></div>
+      <nav class="pagination" id="communityPagination" aria-label="Community posts pagination" hidden></nav>
       </div>
     </section>
 
     <!-- Community Submission Section -->
-    <section id="community-share" class="section section-alt">
+    <section id="community-share" class="section">
       <div class="container">
-      <div class="contact-box glass-card reveal">
+      <div class="contact-box reveal">
         <div class="contact-info">
           <span class="eyebrow">Community Submissions</span>
           <h2>Share a QA Experience or Community Blog</h2>
           <p>
-            Have a memorable bug hunt, test strategy, or QA community blog you would like to share? Fill out the
-            form with your details and submit — once reviewed and approved, it goes live on the Community Wall above.
+            Have a memorable bug hunt, test strategy, or QA community blog you would like to share? All fields
+            are optional — share whichever details you'd like and submit for review to go live on the Community Wall.
           </p>
 
           <div class="contact-details">
-            <span>📄 Saved for review · Pending review → Live</span>
-            <span>✓ Includes public sharing consent</span>
+            <span>📄 Saved for review · Pending review → Published</span>
+            <span>📝 600 chars for QA Experience · 2,000 chars for Community Blog</span>
           </div>
         </div>
 
@@ -334,25 +177,28 @@
           <h3>Share an Experience or Blog</h3>
           <div class="field">
             <label for="contribTitle">Title / Headline</label>
-            <input id="contribTitle" name="title" type="text" maxlength="120" placeholder="e.g., Designing Deterministic API Contract Tests" required />
+            <input id="contribTitle" name="title" type="text" maxlength="120" placeholder="e.g., Designing Deterministic API Contract Tests" />
           </div>
           <div class="field-row">
             <div class="field">
               <label for="contribName">Author Name</label>
-              <input id="contribName" name="name" type="text" maxlength="80" placeholder="e.g., Priya Sharma" required />
+              <input id="contribName" name="name" type="text" maxlength="80" placeholder="e.g., Priya Sharma" />
             </div>
             <div class="field">
-              <label for="contribCompany">Company Name (Optional)</label>
+              <label for="contribCompany">Company Name</label>
               <input id="contribCompany" name="company" type="text" maxlength="100" placeholder="e.g., CIEL HR Services" />
             </div>
+          </div>
+          <div class="field">
+            <label for="contribEmail">Email Address (Optional — kept private)</label>
+            <input id="contribEmail" name="email" type="email" maxlength="120" placeholder="e.g., priya@company.com" />
           </div>
           <div class="field-row">
             <div class="field">
               <label for="contribType">Share As</label>
-              <select id="contribType" name="type" data-custom-select="true" data-custom-placeholder="Enter share type (e.g., Case Study)..." data-custom-maxlength="40">
-                <option value="QA Experience">QA Experience</option>
+              <select id="contribType" name="type" data-custom-select="true">
+                <option value="QA Experience" selected>QA Experience</option>
                 <option value="Community Blog">Community Blog</option>
-                <option value="__custom__">Type your own...</option>
               </select>
             </div>
             <div class="field">
@@ -380,11 +226,11 @@
             </select>
           </div>
           <div class="field">
-            <label for="contribLesson">Summary &amp; Key Takeaway</label>
-            <textarea id="contribLesson" name="lesson" rows="3" maxlength="600" placeholder="Summarize the QA challenge, bug hunt, or engineering takeaway..." required></textarea>
+            <label for="contribLesson" id="contribLessonLabel">Summary &amp; Key Takeaway</label>
+            <textarea id="contribLesson" name="lesson" rows="4" maxlength="600" data-limit-experience="600" data-limit-blog="2000" placeholder="Summarize the QA challenge, bug hunt, or engineering takeaway (up to 600 chars for QA Experience, 2000 for Community Blog)..."></textarea>
           </div>
           <label class="consent-check" for="contribAgree">
-            <input id="contribAgree" name="agree" type="checkbox" required />
+            <input id="contribAgree" name="agree" type="checkbox" />
             <span>I agree to publicly share my name, company (if provided), and this QA experience or blog information on this page.</span>
           </label>
           <div class="hp-field" aria-hidden="true">

@@ -13,6 +13,7 @@
 </head>
 <body>
   <!-- Ambient Animated Background -->
+  <div class="bg-photo-backdrop" aria-hidden="true"></div>
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
   <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
@@ -71,7 +72,7 @@
     <!-- Hero Section -->
     <section class="hero-band">
       <div class="hero container">
-      <div class="hero-content reveal">
+      <div class="hero-content bento-tile bento-hero-main reveal">
         <div class="status-pill">
           <span class="pulse-dot" aria-hidden="true"></span>
           <span>Quality Analyst · 3+ Years · Playwright &amp; AI-Accelerated QA</span>
@@ -95,7 +96,13 @@
           </a>
           <a href="contact.html" class="btn btn-secondary">Get in Touch</a>
         </div>
+      </div>
 
+      <div class="hero-stack-tile bento-tile bento-hero-stack reveal" data-delay="60">
+        <div class="bento-stack-label">
+          <span>Core QA &amp; Automation Stack</span>
+          <span class="bento-stack-meta">Web · Mobile · API · AI</span>
+        </div>
         <div class="hero-badges">
           <span>Playwright</span>
           <span>TypeScript</span>
@@ -152,6 +159,10 @@
       <div class="container">
         <div class="metrics-grid">
         <article class="metric-card reveal">
+          <div class="metric-top">
+            <span class="metric-kicker">Automation</span>
+            <span class="metric-dot" aria-hidden="true"></span>
+          </div>
           <div class="metric-value">
             <span class="counter" data-target="500" data-suffix="+">0</span>
           </div>
@@ -159,6 +170,10 @@
         </article>
 
         <article class="metric-card reveal" data-delay="80">
+          <div class="metric-top">
+            <span class="metric-kicker">Test Design</span>
+            <span class="metric-dot" aria-hidden="true"></span>
+          </div>
           <div class="metric-value">
             <span class="counter" data-target="5000" data-suffix="+">0</span>
           </div>
@@ -166,6 +181,10 @@
         </article>
 
         <article class="metric-card reveal" data-delay="160">
+          <div class="metric-top">
+            <span class="metric-kicker">Defect Triage</span>
+            <span class="metric-dot" aria-hidden="true"></span>
+          </div>
           <div class="metric-value">
             <span class="counter" data-target="2000" data-suffix="+">0</span>
           </div>
@@ -173,6 +192,10 @@
         </article>
 
         <article class="metric-card reveal" data-delay="240">
+          <div class="metric-top">
+            <span class="metric-kicker">Production</span>
+            <span class="metric-dot" aria-hidden="true"></span>
+          </div>
           <div class="metric-value">
             <span class="counter" data-target="50" data-suffix="+">0</span>
           </div>
@@ -181,7 +204,7 @@
       </div>
 
       <div class="about-wrap about-layout">
-        <div class="section-head about-sticky reveal">
+        <div class="section-head about-sticky bento-tile bento-featured reveal">
           <span class="eyebrow">About &amp; Experience</span>
           <h2>End-to-End Quality Ownership</h2>
           <p>
@@ -189,6 +212,24 @@
             6+ web and mobile products. Promoted within 6 months at Jombay and entrusted with test-lead
             responsibilities mentoring junior QA engineers while scaling Playwright automation at CIEL HR Services.
           </p>
+          <div class="about-facts">
+            <div class="about-fact-tile">
+              <strong>3+ Years</strong>
+              <span>End-to-End QA</span>
+            </div>
+            <div class="about-fact-tile">
+              <strong>6+ Products</strong>
+              <span>Web, Mobile &amp; API</span>
+            </div>
+            <div class="about-fact-tile">
+              <strong>6 Months</strong>
+              <span>Jombay Promotion</span>
+            </div>
+            <div class="about-fact-tile">
+              <strong>Test-Lead</strong>
+              <span>QA Mentoring &amp; Triage</span>
+            </div>
+          </div>
         </div>
 
         <div class="timeline">
@@ -257,7 +298,7 @@
       </div>
 
       <div class="education-grid">
-        <article class="edu-card glass-card reveal">
+        <article class="edu-card glass-card bento-featured reveal">
           <div class="edu-top">
             <span class="badge badge-blue">B.E. · IT</span>
             <span class="edu-score">CGPA: 7.97 / 10</span>
@@ -265,9 +306,23 @@
           <h3>B.E. in Information Technology</h3>
           <p class="edu-school">K. K. Wagh Institute of Engineering Education &amp; Research, Nashik</p>
           <p>
-            Savitribai Phule Pune University (SPPU) · Graduated 2023 (72.20%). Completed Persistent Martian
-            Internship (2022), Google Cloud Ready Program (2022), and co-authored an IJCRT research paper (June 2023).
+            Savitribai Phule Pune University (SPPU) · Graduated 2023 (72.20%) with foundational projects in
+            Python/Flask ML, Java applications, and cloud engineering.
           </p>
+          <ul class="edu-milestones">
+            <li>
+              <strong>Persistent Martian Internship</strong>
+              <span>May – Aug 2022</span>
+            </li>
+            <li>
+              <strong>Google Cloud Ready Program</strong>
+              <span>Jun – Aug 2022</span>
+            </li>
+            <li>
+              <strong>IJCRT Peer-Reviewed Paper</strong>
+              <span>June 2023 · ML</span>
+            </li>
+          </ul>
           <div class="tag-row">
             <span>SPPU University</span>
             <span>2023</span>
@@ -324,8 +379,11 @@
       </div>
 
       <div class="skills-grid">
-        <article class="glass-card reveal">
-          <div class="card-icon">⚡</div>
+        <article class="glass-card bento-featured reveal">
+          <div class="skill-head">
+            <div class="card-icon">⚡</div>
+            <span class="badge badge-blue">Primary Stack</span>
+          </div>
           <h3>Automation &amp; AI-Accelerated QA</h3>
           <p>Maintainable Page Object Model suites, cross-browser regression scripts, and synthetic test-data tooling.</p>
           <div class="tag-row">
@@ -339,7 +397,10 @@
         </article>
 
         <article class="glass-card reveal" data-delay="80">
-          <div class="card-icon">🔌</div>
+          <div class="skill-head">
+            <div class="card-icon">🔌</div>
+            <span class="badge badge-cyan">Backend &amp; AI</span>
+          </div>
           <h3>API &amp; Data Integrity Testing</h3>
           <p>Validating REST payloads, auth boundaries, HRMS integrations, and multi-tenant AI chatbot data isolation.</p>
           <div class="tag-row">
@@ -353,7 +414,10 @@
         </article>
 
         <article class="glass-card reveal" data-delay="160">
-          <div class="card-icon">📱</div>
+          <div class="skill-head">
+            <div class="card-icon">📱</div>
+            <span class="badge badge-indigo">Cross-Platform</span>
+          </div>
           <h3>Manual &amp; Cross-Platform QA</h3>
           <p>Deep functional, integration, UAT, and mobile validation across Android, iOS, and desktop browsers.</p>
           <div class="tag-row">
@@ -366,8 +430,11 @@
           </div>
         </article>
 
-        <article class="glass-card reveal" data-delay="240">
-          <div class="card-icon">🧭</div>
+        <article class="glass-card bento-featured reveal" data-delay="240">
+          <div class="skill-head">
+            <div class="card-icon">🧭</div>
+            <span class="badge badge-amber">Delivery &amp; Lead</span>
+          </div>
           <h3>QA Process, Tools &amp; Leadership</h3>
           <p>Agile/Scrum delivery, defect triage, release sign-offs, and mentoring junior QA engineers.</p>
           <div class="tag-row">
@@ -399,7 +466,7 @@
         <button class="filter-btn" type="button" data-filter="engineering">Engineering &amp; ML</button>
       </div>
 
-      <div class="projects-grid" id="projectsGrid">
+      <div class="projects-grid bento-dynamic" id="projectsGrid">
         <!-- Project 1 -->
         <article class="project-card glass-card reveal" data-category="automation">
           <div class="project-top">
@@ -410,8 +477,22 @@
           <p>
             Built a Playwright + TypeScript Page Object Model suite covering Compliance, Audit, Licenses,
             Notice &amp; Litigations, and State Register Generation (Shops &amp; Establishments, CLRA, Factory Registers),
-            paired with Postman HRMS API checks and Python test-data generators (~70% faster prep).
+            paired with Postman HRMS API checks and Python test-data generators.
           </p>
+          <div class="bento-highlights">
+            <div class="bento-highlight-pill">
+              <strong>500+ Specs</strong>
+              <span>Playwright POM Suite</span>
+            </div>
+            <div class="bento-highlight-pill">
+              <strong>15 Roles</strong>
+              <span>5 Compliance Modules</span>
+            </div>
+            <div class="bento-highlight-pill">
+              <strong>~70% Faster</strong>
+              <span>Python Data Tooling</span>
+            </div>
+          </div>
           <div class="tag-row">
             <span>Playwright</span>
             <span>TypeScript</span>
